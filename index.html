@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moblox 2.0</title>
+<style>
+:root{--ink:#191b1f;--muted:#686d75;--line:#e5e7eb;--soft:#f5f6f7;--blue:#335fff;--dark:#20232a;--green:#00a86b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+@keyframes rainbowFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.disclaimerGate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background:linear-gradient(120deg,#ff5577,#ffb84d,#f2e84e,#51d88b,#45bde7,#9270ff,#ef63c1);background-size:400% 400%;animation:rainbowFlow 11s ease infinite}
+.disclaimerCard{width:min(560px,100%);border:1px solid #ffffffc9;border-radius:20px;padding:28px;background:rgba(255,255,255,.97);box-shadow:0 18px 65px #1113;backdrop-filter:blur(12px)}
+.disclaimerCard h2{letter-spacing:.4px;margin:0 0 16px}.disclaimerCard p{line-height:1.55;color:#353535}.disclaimerAgree{display:block;margin:18px 0;font-weight:700}.disclaimerAgree input{width:17px;height:17px;vertical-align:middle;accent-color:#7357e8}
+.disclaimerButton{width:100%;border:0;border-radius:11px;padding:14px 18px;color:#fff;background:linear-gradient(100deg,#7955e8,#e84eaa,#ff8a42,#35bba6,#4978ed);background-size:250% 250%;animation:rainbowFlow 7s ease infinite;font-weight:800;letter-spacing:.5px}
+@media(prefers-reduced-motion:reduce){.disclaimerGate,.disclaimerButton{animation:none!important}}
+.topbar{height:66px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 26px}
+.brand{display:flex;align-items:center;gap:10px;min-width:205px;color:#191b1f;text-decoration:none;font-weight:900;font-size:18px;letter-spacing:-.6px}
+.brandLogo{width:32px;height:32px;object-fit:contain;flex:none}.brandMark{width:27px;height:27px;background:#191b1f;display:grid;place-items:center;color:#fff;transform:rotate(-10deg);border-radius:5px;font-size:16px}
+.globalSearch{height:39px;max-width:510px;flex:1;display:flex;align-items:center;gap:8px;background:#f4f5f6;border:1px solid #e7e8ea;border-radius:9px;padding:0 12px}
+.globalSearch input{border:0;outline:0;background:transparent;width:100%;font-size:14px;color:#222}
+.topActions{margin-left:auto;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.topButton{border:0;background:#f2f3f5;border-radius:8px;padding:10px 13px;font-size:13px;font-weight:750;color:#24262b}
+.topButton:hover,.navItem:hover{background:#e9ebee}.balancePill{background:#f5f5f5;border:1px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-weight:800;font-size:14px}
+.accountLabel{display:flex;align-items:center;gap:8px;color:#3b3e43;font-size:13px;max-width:185px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.accountAvatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#eee}
+.appShell{display:grid;grid-template-columns:214px minmax(0,1fr);min-height:calc(100vh - 66px)}
+.sidebar{border-right:1px solid var(--line);padding:22px 13px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto;background:#fff}
+.navLabel{padding:0 13px 10px;color:#81858c;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.navItem{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:13px;padding:12px 13px;margin:3px 0;border-radius:9px;text-align:left;color:#383b40;font-size:14px;font-weight:700}
+.navItem.active{background:#ededf0;color:#15171b}.navIcon{width:19px;text-align:center;font-size:17px}
+.sidebarFoot{border-top:1px solid var(--line);margin-top:26px;padding:15px 12px;color:#858991;font-size:11px;line-height:1.55}
+.content{min-width:0;padding:30px clamp(18px,3vw,48px) 60px;max-width:1600px;width:100%;margin:0 auto}
+.page{display:none}.page.active{display:block}
+.pageHeading{display:flex;align-items:flex-end;gap:15px;justify-content:space-between;margin-bottom:22px}.pageHeading h1{font-size:28px;letter-spacing:-.8px;margin:0;font-weight:850}.pageHeading p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.hero{min-height:218px;border-radius:14px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(112deg,#f2f5fb,#e9eef8 62%,#f6f7fa);border:1px solid #e4e8f0;color:#191b1f;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;right:-35px;top:-100px;width:370px;height:370px;border:54px solid #ffffff12;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 80px #ffffff05}
+.heroCopy{position:relative;z-index:1;max-width:620px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#52627e;font-weight:800}.hero h2{font-size:33px;letter-spacing:-1px;margin:11px 0 10px;line-height:1.08}.hero p{font-size:14px;color:#606c7e;line-height:1.5;margin:0 0 21px;max-width:540px}
+.primaryBtn{border:0;background:#335fff;color:#fff;border-radius:8px;padding:12px 18px;font-weight:850;font-size:13px}.primaryBtn:hover{background:#264bd2}.heroBadge{position:relative;z-index:1;margin-right:46px;width:112px;height:112px;flex:0 0 112px;border-radius:24px;background:linear-gradient(145deg,#5278ff,#2847c8);color:#fff;display:grid;place-items:center;font-size:49px;font-weight:900;transform:rotate(0);box-shadow:0 12px 28px #335fff35}
+.sectionRow{display:flex;align-items:center;justify-content:space-between;margin:31px 0 14px}.sectionRow h2{font-size:18px;margin:0;font-weight:850;letter-spacing:-.3px}.textLink{border:0;background:none;color:#4a56c6;font-size:12px;font-weight:800;padding:7px}
+.gameGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.gameCard{min-width:0;border:1px solid #e7e8ea;border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s}.gameCard:hover{transform:translateY(-3px);box-shadow:0 10px 25px #10182812}.gameArt{width:100%;aspect-ratio:1.35/1;background:#e9ebee;display:grid;place-items:center;overflow:hidden;position:relative}.gameArt img{width:100%;height:100%;object-fit:cover}.gameArt .artPlaceholder{font-size:38px;color:#858a93;font-weight:900}.gameInfo{padding:12px}.gameName{font-size:14px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gameMeta{font-size:11px;color:#767b83;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .gameBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.gameStat{font-size:11px;color:#646a73}.gameButtons{display:flex;gap:6px;align-items:center}.viewBtn{border:1px solid #e0e2e6;background:#fff;color:#333;border-radius:7px;padding:8px 10px;font-weight:800;font-size:11px}.viewBtn:hover{background:#f1f2f4}.playBtn{border:0;background:#20232a;color:#fff;border-radius:7px;padding:8px 13px;font-weight:800;font-size:11px}.playBtn:hover{background:#414651}
+.gameDetailHero{display:grid;grid-template-columns:minmax(240px,1.1fr) minmax(280px,1fr);gap:24px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}.gameDetailArt{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#eef0f2}.gameDetailCopy h2{font-size:27px;line-height:1.1;margin:7px 0 10px}.gameDetailCopy p{font-size:13px;color:#626873;line-height:1.6;white-space:pre-wrap}.detailEyebrow{font-size:10px;color:#767d87;font-weight:850;letter-spacing:1.4px;text-transform:uppercase}.detailMetaGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.detailStat{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.detailStat b{display:block;font-size:17px;margin-bottom:4px}.detailStat span{font-size:10px;color:#7a8089}.profileCard{border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:900px;background:#fff}.profileCover{height:170px;background:linear-gradient(115deg,#20232a,#4b566b 55%,#22252d);position:relative;overflow:hidden}.profileCover:after{content:"";position:absolute;width:300px;height:300px;border:44px solid #ffffff12;border-radius:50%;right:7%;top:-160px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff05}.profileMain{display:flex;align-items:flex-start;gap:22px;padding:0 24px 22px}.profileAvatar{width:150px;height:150px;margin-top:-62px;position:relative;z-index:1;object-fit:contain;border:5px solid #fff;border-radius:18px;background:#f0f1f3}.profileIdentity{min-width:0;padding-top:18px;flex:1}.profileIdentity h2{margin:0;font-size:24px}.profileHandle{font-size:12px;color:#717780;margin-top:6px}.profileBadge{display:inline-flex;margin-top:10px;border-radius:20px;background:#eef2ff;color:#4658ba;padding:6px 9px;font-weight:800;font-size:10px}.profileDescription{font-size:12px;color:#5f6670;line-height:1.6;white-space:pre-wrap;margin:12px 0}.profileActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.profileFacts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.profileFact{background:#f5f6f7;border-radius:8px;padding:8px 10px;font-size:11px;color:#5d636c}.profileFact b{color:#20232a}.profileEmpty{max-width:650px;padding:36px;text-align:center}.profileEmpty .bigIcon{font-size:44px;margin-bottom:12px}.profileEmpty h3{margin:0 0 8px}.profileEmpty p{max-width:460px;margin:0 auto 18px;color:#6e747d;font-size:13px;line-height:1.6}.profileLoading{padding:24px;color:#747b84;font-size:13px}.dangerBtn{border:1px solid #f0caca;background:#fff7f7;color:#a52c2c;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:800}.dangerBtn:hover{background:#ffeded}
+@media(max-width:760px){.gameDetailHero{grid-template-columns:1fr}.detailMetaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.profileMain{padding:0 16px 20px;gap:14px}.profileAvatar{width:112px;height:112px;margin-top:-45px}.profileIdentity h2{font-size:19px}}
+.loadingGrid{padding:20px 0;color:#737982;font-size:13px}.emptyState{padding:30px;border:1px dashed #d7d9dd;border-radius:12px;color:#6e737b;text-align:center;font-size:13px;line-height:1.6}.emptyState a{color:#344fc8;font-weight:750}
+.searchPanel{display:flex;align-items:center;gap:9px;margin:0 0 18px}.discoverSearch{height:43px;flex:1;min-width:0;border:1px solid #dfe1e5;border-radius:9px;padding:0 14px;outline:none}.discoverSearch:focus{border-color:#8d9cf3;box-shadow:0 0 0 3px #dfe3ff}.searchAction{height:43px;border:0;border-radius:9px;padding:0 19px;background:#20232a;color:#fff;font-weight:800}
+.sortTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.sortTab{border:1px solid #e0e2e6;border-radius:22px;background:#fff;padding:9px 15px;font-size:12px;font-weight:750;color:#4a4e55}.sortTab.active{background:#20232a;border-color:#20232a;color:#fff}
+.avatarPanel{border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:760px}.avatarCover{height:130px;background:linear-gradient(110deg,#242832,#596274 55%,#30343c)}.avatarBody{display:flex;gap:24px;align-items:flex-start;padding:0 25px 25px}.avatarLarge{width:150px;height:150px;margin-top:-62px;object-fit:contain;border-radius:18px;border:5px solid #fff;background:#f1f2f4}.avatarDetails{padding-top:18px;min-width:0}.avatarDetails h2{margin:0;font-size:22px}.avatarDetails p{font-size:12px;color:var(--muted);margin:7px 0 15px}.avatarActions{display:flex;gap:8px;flex-wrap:wrap}.secondaryBtn{border:1px solid #dedfe2;background:#fff;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:800;color:#31343a}.secondaryBtn:hover{background:#f4f5f6}.avatarEmpty{padding:35px;text-align:center}.avatarEmpty .bigIcon{font-size:44px;margin-bottom:12px}.avatarEmpty h3{margin:0 0 7px}.avatarEmpty p{font-size:13px;color:#6d727a;line-height:1.5;margin:0 auto 17px;max-width:410px}
+.robuxHero{background:linear-gradient(105deg,#252832,#424958);border-radius:14px;padding:23px 25px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px}.robuxHero h2{margin:0 0 6px;font-size:19px}.robuxHero p{margin:0;color:#d8dbe1;font-size:12px}.robuxValue{font-size:29px;font-weight:900;white-space:nowrap}.packageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.packageCard{border:1px solid #e5e7eb;border-radius:12px;padding:17px;display:flex;align-items:center;justify-content:space-between;gap:8px}.packageAmount{font-size:17px;font-weight:900}.packageBonus{font-size:11px;color:#7a7f88;margin-top:4px}.packageAdd{border:0;border-radius:7px;background:#eff0f2;padding:9px 12px;font-weight:800;font-size:11px}.robuxNote{font-size:11px;color:#838891;margin-top:17px;line-height:1.5}
+.overlay{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:200}.modal{background:#fff;width:min(470px,100%);border-radius:16px;box-shadow:0 16px 50px #0004;padding:20px;max-height:88vh;overflow:auto}.mhead{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:850;margin-bottom:15px}.mhead .right{margin-left:auto;font-size:12px;color:#5e636c}.x{border:0;background:transparent;font-size:25px;cursor:pointer;color:#666;margin-left:8px}.sub{font-weight:750;font-size:13px;margin:12px 0 8px}.input{width:100%;height:43px;border:1px solid #d7d9de;border-radius:9px;padding:0 13px;font-size:13px;outline:none;margin:7px 0 12px}.buy{border:0;background:#20232a;color:#fff;border-radius:8px;padding:11px 14px;font-size:12px;font-weight:800}.buy:hover{background:#414651}.small{font-size:11px;color:#7d828a;line-height:1.5}.sendModal{background:#17191f;color:#f7f7f8;width:min(440px,100%);border-radius:16px;padding:18px;box-shadow:0 18px 55px #0008}.sendModal .mhead{color:#fff;border-bottom:1px solid #30333b;padding-bottom:13px}.sendModal .mhead .right{background:#292d36;border-radius:20px;padding:6px 10px;color:#eee;font-size:12px}.sendModal .x{color:#fff}.sendModal .input{background:#252832;border:1px solid #3a3e49;color:#fff}.sendModal .sub{color:#d7d9df}.sendModal .small,.sendFoot{color:#aeb3bf;font-size:11px;line-height:1.5;text-align:center}.sendFoot{margin-top:14px}.searchRow{display:flex;gap:8px}.searchRow .input{flex:1;min-width:0}.searchGo{height:43px;border:0;border-radius:9px;padding:0 15px;background:#343741;color:#fff;font-weight:800}.friends{overflow:auto;min-height:55px;max-height:185px}.friend{display:flex;align-items:center;gap:11px;padding:10px;border:0;background:transparent;color:#fff;width:100%;text-align:left;font-weight:750;cursor:pointer;border-radius:10px}.friend:hover{background:#292d36}.avatar{height:42px;width:42px;border-radius:50%;background:#eee;object-fit:cover}.friendText{display:block;line-height:1.4}.friend .small{color:#b8beca}.recipientCard{display:flex;align-items:center;gap:12px;background:#252832;padding:12px;border-radius:12px;margin:10px 0 17px}.recipientAvatar,.reviewAvatar{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#3b4050}.amountEntry{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0}.amountEntry span{font-size:25px;color:#f5f5f5}.amountEntry input{width:190px;background:transparent;border:0;border-bottom:2px solid #555d6b;color:#fff;text-align:center;font-size:34px;font-weight:800;outline:none;padding:7px}.quickAmounts{display:flex;gap:8px;justify-content:center;margin:12px 0 20px}.quickAmounts button{background:#303541;color:#fff;border:0;border-radius:20px;padding:8px 14px;cursor:pointer}.nextSend{width:100%;border:0;border-radius:9px;background:#1677e8;color:white;font-weight:800;padding:13px;font-size:14px;cursor:pointer;margin-top:12px}.reviewAvatarWrap{text-align:center;margin:8px 0}.reviewName{text-align:center;font-weight:800;font-size:17px}.reviewHandle{text-align:center;margin-top:3px}.reviewAmount{text-align:center;font-size:30px;font-weight:900;margin:20px 0}.reviewLine{display:flex;justify-content:space-between;padding:9px 2px;border-top:1px solid #343843;color:#c8cbd2;font-size:13px}.reviewLine b{color:#fff}.sendingOrb,.doneMark{width:64px;height:64px;border-radius:50%;background:#2c3340;color:#f5d45c;display:grid;place-items:center;font-size:30px;font-weight:900;margin:20px auto 14px}.doneMark{background:#163d31;color:#66e0a5}.sendingTitle{text-align:center;font-size:21px;font-weight:800}.sendingAmount{text-align:center;font-size:25px;font-weight:900;margin:12px 0}.sendProgress{height:7px;background:#353a45;border-radius:10px;overflow:hidden;margin:22px 5px}#sendProgressBar{height:100%;width:0;background:#2186ff;transition:width 1.4s ease}.settingBlock{padding:14px 0;border-top:1px solid #eceef1}.settingBlock:first-of-type{border-top:0}.settingTitle{font-weight:850;font-size:13px;margin-bottom:7px}.settingRow{display:flex;align-items:center;gap:10px}.settingRow .input{flex:1;margin:5px 0}.toggleRow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:12px;color:#444}.toggleRow input{width:18px;height:18px;accent-color:#20232a}
+.loading{display:none;position:fixed;inset:0;background:#0008;z-index:300;align-items:center;justify-content:center}.loadcard{background:white;border-radius:14px;padding:26px;text-align:center;width:290px}.progress{height:7px;border-radius:8px;background:#e5e5e5;overflow:hidden;margin-top:17px}.bar{height:100%;width:0;background:#3358d4;transition:width 1.3s}
+@media(max-width:1050px){.gameGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.brand{min-width:175px}.sidebar{width:190px}.appShell{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:760px){.topbar{padding:0 12px;gap:8px}.brand{min-width:auto;font-size:0}.brandLogo{width:26px;height:26px}.brandMark{font-size:16px}.globalSearch{max-width:none}.accountLabel{display:none}.topActions{gap:5px}.topButton{padding:9px}.appShell{display:block}.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:5px;padding:8px;overflow-x:auto}.navLabel,.sidebarFoot{display:none}.navItem{justify-content:center;white-space:nowrap;width:auto;padding:10px 12px}.navItem .navIcon{width:auto}.content{padding:20px 14px 40px}.hero{padding:25px 22px;min-height:200px}.hero h2{font-size:27px}.heroBadge{width:78px;height:78px;flex-basis:78px;font-size:45px;margin-right:0}.gameGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.packageGrid{grid-template-columns:1fr}.robuxHero{align-items:flex-start;flex-direction:column}.avatarBody{padding:0 16px 20px;gap:14px}.avatarLarge{width:112px;height:112px;margin-top:-45px}.avatarDetails h2{font-size:18px}}
+@media(max-width:420px){.topActions .balancePill{display:none}.topActions .topButton{font-size:11px;padding:8px}.heroBadge{display:none}.gameGrid{grid-template-columns:1fr 1fr}.pageHeading h1{font-size:24px}}
+
+/* December 2026 feature expansion */
+.notificationTop{position:relative}.notificationCount{display:none;min-width:17px;height:17px;align-items:center;justify-content:center;padding:0 4px;margin-left:3px;border-radius:20px;background:#e74b64;color:#fff;font-size:10px;font-weight:900}
+.navLabelMore{margin-top:20px}.dashboardStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 5px}.dashStat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;min-width:0}.dashStat span{display:block;color:#7c828c;font-size:11px;margin-bottom:7px}.dashStat b{font-size:19px;letter-spacing:-.3px;overflow-wrap:anywhere}
+.categoryHeading{font-size:12px;font-weight:850;color:#555b65;margin:2px 0 10px}.categoryChips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}.categoryChip{border:1px solid #e0e2e6;background:#fff;color:#4c515a;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:800}.categoryChip:hover{background:#f3f4f6}.categoryChip.active{background:#20232a;color:#fff;border-color:#20232a}
+.favoriteToggle{position:absolute;right:9px;top:9px;width:34px;height:34px;border:1px solid #ffffff9c;border-radius:50%;background:#fffef2ee;color:#454953;font-size:20px;line-height:1;z-index:3;box-shadow:0 3px 10px #0002}.favoriteToggle.saved{color:#e14866;background:#fff}.favoriteToggle:hover{transform:scale(1.07)}
+.gameSkeleton{border:1px solid #e7e8ea;border-radius:12px;overflow:hidden;padding-bottom:13px;background:#fff}.skeletonArt{height:auto;aspect-ratio:1.35/1;background:linear-gradient(100deg,#eceef1 20%,#f7f8f9 38%,#eceef1 56%);background-size:220% 100%;animation:skeletonPulse 1.35s linear infinite}.skeletonLine{height:9px;width:55%;margin:11px 12px 0;border-radius:5px;background:#e9ebee}.skeletonLine.wide{width:78%;height:12px;margin-top:13px}@keyframes skeletonPulse{to{background-position-x:-220%}}.retryBtn{margin:12px 0}
+.profileStatsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin-top:15px}.profileStat{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}.profileStat b{display:block;font-size:22px}.profileStat span{display:block;color:#77808a;font-size:11px;margin-top:5px}.profileNotePanel{max-width:900px;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:14px}.profileNotePanel p{font-size:11px;color:#757c86;margin:6px 0 10px}.profileNotePanel textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #e1e4e8;border-radius:9px;padding:10px;font:inherit;font-size:12px;margin-bottom:8px}
+.avatarStudio{max-width:940px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;display:grid;grid-template-columns:minmax(260px,1fr) minmax(250px,1fr);gap:25px;align-items:center}.avatarStageWrap{min-width:0}.avatarStage{height:370px;max-width:420px;margin:auto;position:relative;display:flex;align-items:center;justify-content:center;perspective:950px;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 30%,#ffffff 0%,#f0f2f6 62%,#e7e9ee 100%);cursor:grab;touch-action:pan-y}.avatarStage:active{cursor:grabbing}.avatarGlow{position:absolute;width:245px;height:245px;border-radius:50%;background:#aebcf44d;filter:blur(28px);top:28px}.avatarStageImage{position:relative;z-index:2;margin:0;width:min(78%,300px);height:315px;object-fit:contain;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 18px 15px #20263435);transform:rotateY(0deg);transform-style:preserve-3d;transition:transform .12s ease-out}.avatarPlatform{position:absolute;bottom:29px;width:195px;height:24px;border-radius:50%;background:linear-gradient(#a9b0c0,#727b8d);transform:rotateX(68deg);box-shadow:0 13px 18px #3333}.avatarDragTip{text-align:center;margin-top:9px}.avatarStudioInfo h2{font-size:25px;margin:9px 0}.avatarStudioInfo>p{color:#69717b;font-size:12px}.avatarApiNotice{margin-top:22px;padding:13px;border:1px solid #e4e7ed;border-radius:10px;background:#f8f9fb;display:grid;gap:5px}.avatarApiNotice b{font-size:11px}.avatarApiNotice span{font-size:11px;color:#6b727d;line-height:1.5}
+.achievementCount{background:#f0f2f5;border-radius:18px;padding:8px 12px;font-size:11px;font-weight:850;color:#4d545f;white-space:nowrap}.achievementGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.achievementCard{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fff;min-height:175px}.achievementCard.locked{opacity:.66;background:#fafafa}.achievementIcon{height:42px;width:42px;display:grid;place-items:center;border-radius:12px;background:#f0f2f7;font-size:22px;margin-bottom:12px}.achievementCard.earned .achievementIcon{background:#fff3d8;color:#b17a16}.achievementCard>b{font-size:14px}.achievementCard p{font-size:11px;color:#707781;line-height:1.5;min-height:33px}.achievementStatus{font-size:10px;font-weight:900;color:#737a83}.achievementCard.earned .achievementStatus{color:#18895f}
+.notificationList{max-width:900px;display:grid;gap:9px}.notificationItem{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}.notificationItem.unread{border-color:#cbd5f0;background:#fbfcff}.notificationIcon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#f0f2f6;font-size:17px}.notificationText b{font-size:13px}.notificationText p{font-size:12px;color:#626a75;margin:4px 0}.notificationText time{font-size:10px;color:#9298a0}
+.premiumCard{max-width:720px;border-radius:18px;padding:29px;background:linear-gradient(135deg,#20232b,#394152 62%,#252832);color:#fff;position:relative;overflow:hidden}.premiumCard:after{content:'◆';position:absolute;right:26px;top:20px;font-size:150px;color:#ffffff0d;transform:rotate(20deg)}.premiumGem{font-size:31px;color:#e9cd85}.premiumEyebrow{margin-top:12px;color:#c9cdd6;font-size:10px;letter-spacing:1.6px;font-weight:850}.premiumCard h2{font-size:31px;margin:8px 0}.premiumCard p{font-size:13px;color:#e0e3e9;line-height:1.6;max-width:520px}.premiumStatus{display:flex;align-items:center;gap:8px;margin:17px 0;color:#f1f2f5;font-size:11px}.statusDot{width:8px;height:8px;border-radius:50%;background:#b4bac4}.premiumCard .buy{background:#fff;color:#20232a;position:relative;z-index:2}.premiumFoot{margin-top:15px;color:#c4c9d3;max-width:530px}.premiumBenefits{max-width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.premiumBenefits>div{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.premiumBenefits b,.premiumBenefits span{display:block}.premiumBenefits b{font-size:11px}.premiumBenefits span{font-size:10px;color:#767d87;line-height:1.5;margin-top:6px}
+.transactionHeading{margin-top:30px}.localTag{border-radius:15px;background:#f2f4f6;color:#6d7480;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:.6px}.transactionPanel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.transactionHeader,.transactionRow{display:grid;grid-template-columns:minmax(0,1fr) 120px 130px;gap:12px;align-items:center;padding:12px 15px}.transactionHeader{background:#f7f8fa;color:#7d838d;font-size:10px;font-weight:850}.transactionRow{border-top:1px solid #eef0f2}.transactionActivity b,.transactionActivity span{display:block}.transactionActivity b{font-size:12px}.transactionActivity span{font-size:10px;color:#7c838d;margin-top:4px}.transactionAmount{font-size:12px}.transactionAmount.positive{color:#16865d}.transactionAmount.negative{color:#c34e5a}.transactionRow time{font-size:10px;color:#828993}.transactionEmpty{padding:25px;color:#777e88;font-size:12px;text-align:center}.transactionNote{margin-top:9px}
+@media(max-width:900px){.dashboardStats{grid-template-columns:repeat(2,minmax(0,1fr))}.achievementGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatarStudio{grid-template-columns:1fr}.avatarStage{height:330px}}
+@media(max-width:600px){.dashboardStats{gap:8px}.dashStat{padding:11px}.dashStat b{font-size:16px}.profileStatsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.achievementGrid{grid-template-columns:1fr}.premiumBenefits{grid-template-columns:1fr}.transactionHeader,.transactionRow{grid-template-columns:minmax(0,1fr) 80px 88px;padding:10px;gap:6px}.transactionHeader{font-size:9px}.transactionActivity span{max-width:180px}.avatarStage{height:300px}}
+@media(prefers-reduced-motion:reduce){.skeletonArt{animation:none}.favoriteToggle,.avatarStageImage{transition:none}}
+
+
+.profileTopButton{display:flex;align-items:center;gap:8px;max-width:190px}.profileTopButton span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profileNameRow{display:flex;align-items:center;gap:10px;min-width:0}.profileNameAvatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#eef0f3;border:1px solid #e2e5e9;flex:0 0 38px}.profileNameRow h2{min-width:0;overflow-wrap:anywhere}
+.homeHeading{margin-bottom:17px}.robuxHeroActions{display:flex;align-items:center;gap:18px}.robuxSettingsButton{border:1px solid #ffffff55;border-radius:8px;background:#ffffff18;color:#fff;padding:10px 13px;font-size:12px;font-weight:800;white-space:nowrap}.robuxSettingsButton:hover{background:#ffffff2b}
+.senderOverview{display:flex;align-items:center;gap:20px;border:1px solid #e2e6ed;border-radius:14px;padding:22px;background:linear-gradient(110deg,#f7f9fc,#edf2fa);max-width:1000px}.senderOverviewIcon{height:62px;width:62px;flex:0 0 62px;border-radius:16px;background:#335fff;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:900}.senderOverviewCopy{flex:1;min-width:0}.senderOverviewCopy h2{margin:6px 0 5px;font-size:22px}.senderOverviewCopy p{margin:0;color:#697383;font-size:12px;line-height:1.5}.senderBalanceLine{display:flex;align-items:center;gap:8px;margin-top:12px;color:#697383;font-size:11px}.senderBalanceLine b{color:#20232a;font-size:15px}.senderOpenButton{border:0;border-radius:8px;background:#335fff;color:#fff;font-weight:850;padding:12px 22px;white-space:nowrap}.senderOpenButton:hover{background:#264bd2}.senderActivityList{max-width:1000px;display:grid;gap:8px}.senderActivityItem{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}.senderActivityIcon{height:38px;width:38px;border-radius:10px;background:#f0f3f8;color:#335fff;display:grid;place-items:center;font-size:19px}.senderActivityCopy{flex:1;min-width:0}.senderActivityCopy b,.senderActivityCopy span{display:block}.senderActivityCopy b{font-size:12px}.senderActivityCopy span{font-size:10px;color:#7b828d;margin-top:4px}.senderActivityAmount{font-size:12px;font-weight:850;color:#c04b5b}.senderDisclaimer{max-width:1000px;color:#7b828d;font-size:11px;line-height:1.5;margin-top:12px}
+@media(max-width:760px){.robuxHeroActions{align-items:flex-end;flex-direction:column;gap:8px}.senderOverview{align-items:flex-start;flex-wrap:wrap}.senderOverviewCopy{flex:1 1 calc(100% - 85px)}.senderOpenButton{width:100%}.profileNameAvatar{width:32px;height:32px;flex-basis:32px}}
+
+/* Roblox-inspired dark desktop shell and home discovery layout. */
+:root{--ink:#f4f4f5;--muted:#a7a9ae;--line:#2c2d31;--soft:#1b1c20;--blue:#4b8cff;--dark:#17181b;--green:#00a86b}
+html,body{background:#111214;color:#f4f4f5}
+.topbar{height:56px;padding:0 26px 0 82px;gap:24px;background:#191a1d;border-bottom:1px solid #2a2b2f;color:#f7f7f7}
+.brand{min-width:245px;color:#f7f7f7;font-size:18px;letter-spacing:-.25px;text-transform:uppercase}
+.brandLogo{width:34px;height:34px;object-fit:contain;flex:none}.brandMark{width:28px;height:28px;background:#f6f6f7;color:#111214;transform:none;border-radius:6px;font-weight:950}
+.globalSearch{height:38px;max-width:410px;background:#292a2e;border:1px solid #333439;border-radius:9px;margin:0 auto;flex:1}
+.globalSearch>span{color:#d4d5d8;font-size:20px}.globalSearch input{color:#f4f4f5}.globalSearch input::placeholder{color:#b0b1b5}
+.topActions{gap:10px;margin-left:auto}.topButton{background:transparent;color:#f4f4f5;padding:5px 9px;border-radius:22px}.topButton:hover{background:#2a2b30}.profileTopButton{display:flex;align-items:center;gap:8px;font-size:13px}.accountAvatar{width:31px;height:31px;border:1px solid #55565c;background:#303136}
+.balancePill{background:transparent;border:0;color:#f4f4f5;padding:9px 10px;font-size:17px;border-radius:8px}.balancePill:hover{background:#2a2b30}
+.notificationTop{background:transparent;color:#f3f3f4;font-size:18px}.notificationCount{background:#287cff;color:#fff}
+.appShell{grid-template-columns:68px minmax(0,1fr);min-height:calc(100vh - 56px);background:#111214}
+.sidebar{width:68px;padding:10px 6px 18px;top:56px;height:calc(100vh - 56px);background:#191a1d;border-right:1px solid #2b2c30;overflow-y:auto;scrollbar-width:none}
+.sidebar::-webkit-scrollbar{display:none}.navLabel,.sidebarFoot{display:none}
+.navItem{min-height:58px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:7px 2px;margin:2px 0;border-radius:8px;background:transparent;color:#d0d1d4;font-size:10px;font-weight:500;line-height:1.1;text-align:center}
+.navItem:hover{background:#292a2f;color:#fff}.navItem.active{background:transparent;color:#fff}.navItem.active .navIcon{color:#fff}.navIcon{width:auto;font-size:21px;line-height:22px;color:#c5c6ca}
+.content{max-width:none;width:100%;padding:19px clamp(20px,3vw,54px) 58px;background:#111214}
+.pageHeading h1,.sectionRow h2,.peopleHeader h2{color:#f5f5f6}.pageHeading p{color:#a7a8ad}
+.page-home{max-width:none}.page-home .peopleHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 14px}
+.peopleHeader h2{font-size:18px;font-weight:750;margin:0;letter-spacing:-.25px}.peopleHeader p{font-size:11px;color:#9b9da3;margin:4px 0 0}
+.peopleHeader .textLink,.homeSectionRow .textLink{color:#d4d5d8;font-size:12px}
+
+.addFriendHeaderBtn{border:1px solid #4b70ff;background:#315cf5;color:#fff;border-radius:9px;padding:9px 16px;font-size:12px;font-weight:850;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px #2148e533}
+.addFriendHeaderBtn:hover{background:#4770ff;transform:translateY(-1px)}
+.addFriendsModal{width:min(520px,100%)}
+.addFriendHelp{margin:0 0 13px;color:#bfc2cc;font-size:12px;line-height:1.55}
+.addFriendsModal .searchRow{margin-top:8px}
+.addFriendsModal .searchRow .input{margin:0;min-width:0}
+.addFriendSearchStatus{margin:12px 0 8px;color:#bfc2cc;font-size:11px;line-height:1.5}
+.addFriendResults{display:grid;gap:8px;max-height:48vh;overflow:auto;padding-right:2px}
+.addFriendResult{display:flex;align-items:center;gap:11px;padding:9px 10px;border:1px solid #343741;border-radius:10px;background:#22252d;min-width:0}
+.addFriendResult img{width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;background:#393d48}
+.addFriendResultCopy{flex:1;min-width:0;color:#f3f4f6;line-height:1.4}
+.addFriendResultCopy strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.addFriendResultCopy small{display:block;color:#b8bdc8;font-size:10px;margin-top:2px}
+.addFriendAction{border:0;border-radius:8px;padding:9px 12px;background:#315cf5;color:#fff;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+.addFriendAction:disabled{background:#303640;color:#c5cad2;cursor:default}
+.addFriendEmpty{color:#bfc2cc;font-size:11px;padding:12px 2px}
+
+.friendViewModal{width:min(540px,100%)}
+.friendViewTop{display:flex;align-items:center;gap:14px;padding:12px 0 15px}
+.friendViewAvatar{width:90px;height:90px;flex:0 0 90px;object-fit:cover;border-radius:14px;background:#363b47}
+.friendViewName{min-width:0;color:#f5f6f8}
+.friendViewName h2{margin:0 0 4px;font-size:19px;overflow-wrap:anywhere}
+.friendViewName p{margin:0;color:#bfc4cf;font-size:11px}
+.friendViewDescription{color:#d1d4dc;font-size:12px;line-height:1.55;margin:5px 0 15px;white-space:pre-wrap}
+.friendViewActions{display:flex;gap:8px;flex-wrap:wrap}
+.friendViewActions button{flex:1 1 auto}
+
+@media(max-width:600px){.addFriendsModal{padding:15px}.addFriendHeaderBtn{padding:8px 12px}}
+
+.peopleRail{width:100%;display:flex;align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 10px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.peopleRail::-webkit-scrollbar{height:5px}.peopleRail::-webkit-scrollbar-thumb{background:#393a40;border-radius:8px}
+.personTile{flex:0 0 88px;width:88px;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:#efeff0;padding:0 2px;min-width:0}
+.personTile:hover .personAvatar{outline:2px solid #85868b;outline-offset:2px}.personAvatar{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#303136;border:1px solid #3a3b40;display:grid;place-items:center}
+.addPersonAvatar{font-size:34px;color:#d4d5d8;border:0;background:#292a30;font-weight:300}.personName{display:block;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#e3e3e5;font-size:10px;line-height:1.25}
+.peopleHint,.peopleLoading{align-self:center;color:#a3a5ab;font-size:11px;line-height:1.45;max-width:430px;padding:12px 8px}
+.homeSectionRow{margin:21px 0 12px}.homeSectionRow h2{font-size:18px;font-weight:750;letter-spacing:-.25px}
+.page-home .gameGrid{gap:12px 16px}.page-home .homeRecommendedGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+.page-home .homeRecommendedGrid>.gameCard:nth-child(-n+4){grid-column:span 3}
+.page-home .homeRecommendedGrid>.gameCard:nth-child(n+5){grid-column:span 2}
+.page-home .gameCard{border:0;border-radius:0;background:transparent;box-shadow:none;min-width:0;overflow:visible;transition:transform .14s ease}
+.page-home .gameCard:hover{transform:translateY(-2px);box-shadow:none}
+.page-home .gameArt{aspect-ratio:1.72/1;border-radius:8px;background:#25262b;overflow:hidden}
+.page-home .gameArt img{object-fit:cover;transition:transform .22s ease}.page-home .gameCard:hover .gameArt img{transform:scale(1.025)}
+.page-home .favoriteToggle{opacity:0;background:#111c;color:#fff;border:0;border-radius:50%;width:30px;height:30px;top:9px;right:9px}
+.page-home .gameCard:hover .favoriteToggle,.page-home .favoriteToggle.saved{opacity:1}
+.page-home .gameInfo{position:relative;padding:7px 0 4px;color:#f1f1f2}
+.page-home .gameName{font-size:13px;font-weight:750;color:#f1f1f2;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page-home .gameMeta{font-size:10px;color:#b0b1b6;margin-top:3px}
+.page-home .gameBottom{display:flex;align-items:center;justify-content:flex-start;margin-top:3px;min-height:18px}
+.page-home .gameStat{font-size:11px;color:#c1c2c6}
+.page-home .gameButtons{position:absolute;right:4px;bottom:26px;opacity:0;transform:translateY(3px);transition:opacity .15s,transform .15s;z-index:4}
+.page-home .gameCard:hover .gameButtons,.page-home .gameCard:focus-within .gameButtons{opacity:1;transform:translateY(0)}
+.page-home .viewBtn,.page-home .playBtn{font-size:10px;padding:6px 9px;border-radius:6px;box-shadow:0 2px 10px #0008}
+.page-home .continueHeading{margin-top:22px}.page-home .continueRail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,176px);grid-template-columns:none;gap:13px;overflow-x:auto;overflow-y:hidden;padding:1px 0 12px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.page-home .continueRail .gameCard{width:100%}.page-home .continueRail .gameArt{aspect-ratio:1.35/1;border-radius:7px}
+.page-home .continueRail .gameName{font-size:11px}.page-home .continueRail .gameMeta{font-size:9px}.page-home .continueRail .gameButtons{display:none}
+.page-home .homeFavoritesGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.page-home .homeFavoritesGrid .gameArt{aspect-ratio:1.55/1}
+.page-home .emptyState,.page-home .loadingGrid{background:#1a1b1f;color:#c5c6ca;border:1px solid #2c2d31;border-radius:8px;padding:18px}
+.page-home .gameSkeleton{background:#191a1e;border:0}.page-home .skeletonArt,.page-home .skeletonLine{background:linear-gradient(90deg,#24252a,#303137,#24252a);background-size:200% 100%}
+/* Dark surfaces for the rest of the companion pages. */
+.searchPanel,.categoryChips,.sortTabs,.profileCard,.avatarPanel,.avatarStageWrap,.senderOverview,.premiumCard,.premiumBenefits,.transactionPanel,.packageCard,.notificationItem,.achievementCard,.gameDetailHero,.detailStat,.avatarStudio,.profileStatsGrid,.settingBlock{background:#1a1b1f!important;color:#f0f0f2;border-color:#303137!important}
+.gameCard{background:#1a1b1f;border-color:#303137;color:#f3f3f4}.gameName{color:#f3f3f4}.gameMeta,.small,.senderDisclaimer,.transactionNote{color:#a9abb1}
+input,textarea,.input,.discoverSearch{background:#24252a;color:#f3f3f4;border-color:#38393f}input::placeholder,textarea::placeholder{color:#a2a4aa}
+.secondaryBtn,.viewBtn,.textAction{background:#292a2f;color:#f1f1f2;border-color:#42434a}.secondaryBtn:hover,.viewBtn:hover{background:#34353b}
+.categoryChip,.sortTab{background:#25262b;color:#e3e3e5;border-color:#37383e}.categoryChip.active,.sortTab.active{background:#e9e9eb;color:#191a1d}
+.robuxHero{background:#1b1c20;border-color:#303137;color:#f3f3f4}.robuxSettingsButton{background:#2b2c32;color:#f3f3f4;border-color:#414249}
+.transactionHeader,.transactionRow,.senderActivityItem,.notificationItem{border-color:#303137}.profileCover{background:linear-gradient(110deg,#2b2c34,#202127 55%,#25262d)}
+.profileHandle,.profileDescription,.profileFact,.profileStat span,.detailStat span,.packageBonus{color:#aeb0b6}
+.emptyState{background:#1a1b1f;color:#bfc0c5;border-color:#303137}
+@media(max-width:1100px){.page-home .homeRecommendedGrid>.gameCard:nth-child(-n+4){grid-column:span 3}.page-home .homeRecommendedGrid>.gameCard:nth-child(n+5){grid-column:span 3}.page-home .homeFavoritesGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{padding:0 12px 0 72px;gap:8px}.brand{min-width:auto;font-size:13px}.brandLogo{width:25px;height:25px}.brandMark{width:25px;height:25px}.globalSearch{max-width:none;margin:0 4px}.topActions{gap:2px}.profileTopButton #topProfileLabel{display:none}.appShell{grid-template-columns:58px minmax(0,1fr)}.sidebar{width:58px;padding-left:4px;padding-right:4px}.navItem{min-height:53px;font-size:9px}.navIcon{font-size:19px}.content{padding:15px 12px 40px}.peopleRail{gap:9px}.personTile{flex-basis:75px;width:75px}.personAvatar{width:61px;height:61px}.personName{max-width:73px}.page-home .homeRecommendedGrid{grid-template-columns:repeat(6,minmax(0,1fr))}.page-home .homeRecommendedGrid>.gameCard:nth-child(-n+4){grid-column:span 3}.page-home .homeRecommendedGrid>.gameCard:nth-child(n+5){grid-column:span 2}.page-home .homeFavoritesGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.brand>span:last-child{display:none}.topbar{padding-left:64px}.balancePill{font-size:13px;padding:8px 5px}.notificationTop{padding:6px}.page-home .homeRecommendedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-home .homeRecommendedGrid>.gameCard:nth-child(n){grid-column:span 1}.page-home .homeFavoritesGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Readable text on light startup and sign-in cards. */
+.disclaimerCard{color:#20232a}
+.disclaimerCard h2{color:#17191e;font-size:19px;font-weight:900;line-height:1.3}
+.disclaimerCard p{color:#353a43;font-size:14px;line-height:1.6}
+.disclaimerAgree{color:#252932;font-size:13px}
+.modal{color:#20232a}
+.modal .mhead{color:#20232a}
+.modal .sub{color:#424853}
+.modal .small{color:#636b77}
+/* Public friend profile search and preview. */
+.publicLookupCard{max-width:900px;margin:0 0 24px;padding:18px;border:1px solid #303137;border-radius:14px;background:#1a1b1f;color:#f3f3f5}
+.publicLookupHead h2,.connectedProfileHeading h2{margin:0;color:#f5f5f6;font-size:18px;font-weight:850}
+.publicLookupHead p,.connectedProfileHeading p{margin:6px 0 0;color:#b0b2b8;font-size:12px;line-height:1.55}
+.publicLookupSearch{display:flex;gap:9px;margin-top:15px}
+.publicLookupSearch input{flex:1;min-width:0;height:43px;padding:0 13px;border:1px solid #42434b;border-radius:9px;background:#25262c;color:#f5f5f6;font-size:13px;outline:none}
+.publicLookupSearch input::placeholder{color:#a7a9b1}
+.publicLookupSearch input:focus{border-color:#6d8fff;box-shadow:0 0 0 3px #4b8cff24}
+.publicLookupSearch .primaryBtn{white-space:nowrap}
+.publicProfileResults{display:grid;gap:7px;margin-top:12px}
+.publicProfileResults:empty{display:none}
+.publicResult{display:flex;align-items:center;gap:12px;width:100%;padding:9px 11px;border:1px solid #34363d;border-radius:10px;background:#24252a;color:#f3f3f5;text-align:left}
+.publicResult:hover,.publicResult:focus-visible{background:#303137;border-color:#555b6a;outline:none}
+.publicResult img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;background:#373941}
+.publicResultCopy{min-width:0;display:block;line-height:1.45}
+.publicResultCopy strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.publicResultCopy small{display:block;color:#b6b8bf;font-size:11px;margin-top:2px}
+.publicLookupStatus{margin-top:12px;color:#c0c2c8;font-size:12px;line-height:1.5}
+.friendProfileCard{max-width:900px;margin-top:15px;border-color:#34363d!important}
+.friendProfileCard .profileIdentity h2{color:#f5f5f6}
+.friendProfileCard .profileFact{background:#292a30;color:#d7d8dc}
+.friendProfileCard .profileFact b{color:#fff}
+.friendProfileCard .profileDescription{color:#c4c6cc}
+.friendProfileCard .profileBadge{background:#29395f;color:#c6d5ff}
+.friendProfileActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.connectedProfileHeading{max-width:900px;margin:8px 0 14px}
+@media(max-width:600px){.publicLookupCard{padding:14px}.publicLookupSearch{flex-direction:column}.publicLookupSearch .primaryBtn{width:100%}.publicResult{padding:8px}}
+
+
+
+/* App-wide contrast repair: keep every page label readable on dark surfaces. */
+.content .page{color:#f2f3f5}
+.content .page :is(h1,h2,h3,h4,h5,h6,b,strong){color:#f5f6f8}
+.content .page :is(p,span,label,small,time,li,dt,dd){color:#c4c7ce}
+.content .page .pageHeading p,
+.content .page .peopleHeader p,
+.content .page .gameDetailCopy p,
+.content .page .profileEmpty p,
+.content .page .profileLoading,
+.content .page .profileHandle,
+.content .page .profileDescription,
+.content .page .profileFact,
+.content .page .profileStat span,
+.content .page .detailStat span,
+.content .page .packageBonus,
+.content .page .robuxNote,
+.content .page .notificationText p,
+.content .page .notificationText time,
+.content .page .achievementCard p,
+.content .page .senderDisclaimer,
+.content .page .senderActivityCopy span,
+.content .page .transactionNote,
+.content .page .transactionEmpty,
+.content .page .transactionActivity span,
+.content .page .transactionRow time,
+.content .page .profileNotePanel p,
+.content .page .toggleRow,
+.content .page .categoryHeading,
+.content .page .detailEyebrow,
+.content .page .achievementStatus,
+.content .page .localTag,
+.content .page .achievementCount,
+.content .page .dashStat span,
+.content .page .senderBalanceLine{color:#c4c7ce}
+.content .page .dashStat,
+.content .page .profileStat,
+.content .page .senderActivityItem,
+.content .page .transactionHeader,
+.content .page .achievementCount,
+.content .page .localTag{background:#1a1b1f;color:#f1f2f4;border-color:#303137}
+.content .page .achievementCard.locked{opacity:1;background:#1a1b1f}
+.content .page .profileFact{background:#292a30;color:#d7d9df}
+.content .page .profileFact b{color:#fff}
+.content .page .profileBadge{background:#29395f;color:#c6d5ff}
+.content .page .senderOverviewCopy h2{color:#f5f6f8}
+.content .page .senderOverviewCopy p,
+.content .page .senderBalanceLine{color:#c4c7ce}
+.content .page .senderBalanceLine b{color:#fff}
+.content .page .achievementIcon{background:#292a30;color:#f2f3f5}
+.content .page .transactionEmpty{background:#1a1b1f;color:#c4c7ce}
+.content .page .transactionHeader{background:#25262b;color:#d9dbe0}
+.content .page .localTag{background:#292a30;color:#d9dbe0}
+.content .page .achievementCount{background:#292a30;color:#d9dbe0}
+.content .page .robuxHero p{color:#d8dbe1}
+.content .page .hero{background:linear-gradient(115deg,#20232b,#303746);border-color:#3b414d;color:#f5f6f8}
+.content .page .hero h2{color:#f5f6f8}
+.content .page .hero p{color:#d1d5dd}
+.content .page .hero .eyebrow{color:#c3d1f5}
+.content .page .emptyState a{color:#9bb3ff}
+
+/* Friend shortcut controls. The remove control stays visible on desktop and mobile. */
+.personItem{position:relative;flex:0 0 88px;width:88px;min-width:0;display:flex;justify-content:center}
+.personItem .personTile{width:100%;flex:1 1 auto}
+.removePersonBtn{position:absolute;top:-3px;right:0;z-index:4;width:23px;height:23px;border:1px solid #111214;border-radius:50%;padding:0;display:grid;place-items:center;background:#d94b5b;color:#fff!important;font-size:17px;font-weight:900;line-height:1;box-shadow:0 2px 7px #0008}
+.removePersonBtn:hover,.removePersonBtn:focus-visible{background:#b92e42;outline:2px solid #fff;outline-offset:1px}
+.friendProfileActions .dangerBtn{background:#51282e!important;border-color:#8a3d49!important;color:#ffd9de!important}
+@media(max-width:760px){.personItem{flex-basis:75px;width:75px}.removePersonBtn{right:-1px;top:-2px;width:22px;height:22px}}
+
+
+/* Always-visible Friend removal control in the Home Friends row. */
+.personItem{position:relative;flex:0 0 92px;width:92px;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:visible}
+.personItem .personTile{width:100%;flex:0 0 auto}
+.personItem .personTile .personName{max-width:88px}
+.removePersonBtn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;gap:3px;align-self:center;min-width:72px;height:23px;padding:0 8px;border:1px solid #a63b49;border-radius:999px;background:#6f2631;color:#fff!important;font-size:10px;font-weight:850;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 2px 7px #0006;opacity:1;visibility:visible}
+.removePersonBtn:hover,.removePersonBtn:focus-visible{background:#b83245;border-color:#f08a98;outline:2px solid #fff;outline-offset:1px}
+
+
+/* Restored public-profile sign-in dialog */
+.signinModal{color:#20232a}
+.signinModal .signinHelp{color:#555d68;margin:2px 0 12px}
+.signinModal .signinStatus{min-height:18px;margin:7px 0 10px;font-size:12px;line-height:1.45;color:#454c56}
+.signinModal .signinStatus.error{color:#b42318}
+.signinModal .signinStatus.success{color:#147a42}
+.signinModal .signinActions{display:flex;justify-content:flex-end;gap:9px;align-items:center}
+.signinModal .signinActions .secondaryBtn{min-height:38px}
+.signinModal .signinActions .buy{min-height:38px;min-width:138px}
+
+</style>
+</head>
+<body>
+<div id="disclaimer" class="disclaimerGate">
+ <div class="disclaimerCard">
+  <h2>IMPORTANT DISCLAIMER</h2>
+  <p>This is an unofficial Roblox companion-style app and is not affiliated with Roblox Corporation.</p>
+  <p>Games open in the official Roblox Player. Avatar lookup shows public Roblox profile/avatar information only.</p>
+  <p>The Robux balance and Send feature are local app features. They do not add, charge, or transfer real Robux.</p>
+  <label class="disclaimerAgree"><input type="checkbox" id="agree"> I understand</label>
+  <button class="disclaimerButton" onclick="acceptDisclaimer()">I UNDERSTAND</button>
+ </div>
+</div>
+<header class="topbar">
+ <a class="brand" href="#" onclick="showPage('home');return false"><img class="brandLogo" src="assets/moblox-logo.svg" alt=""><span>MOBLOX 2.0</span></a>
+ <div class="globalSearch"><span>⌕</span><input id="globalGameSearch" placeholder="Search games and experiences" onkeydown="if(event.key==='Enter')searchFromHeader()"></div>
+ <div class="topActions">
+  <button class="topButton profileTopButton" id="profileTopButton" onclick="showPage('profile')"><img id="topProfileAvatar" class="accountAvatar" src="" alt="" style="display:none"><span id="topProfileLabel">Profile</span></button>
+  <button class="topButton notificationTop" onclick="showPage('notifications')" title="Notifications" aria-label="Notifications">♢ <span id="notificationCount" class="notificationCount">0</span></button>
+  <button class="balancePill" onclick="showPage('robux')">⬡ <span id="bal">125,000</span></button>
+ </div>
+</header>
+<div class="appShell">
+ <aside class="sidebar">
+  <div class="navLabel">Discover</div>
+  <button class="navItem active" data-page="home" onclick="showPage('home')"><span class="navIcon">⌂</span>Home</button>
+  <button class="navItem" data-page="discover" onclick="showPage('discover')"><span class="navIcon">◫</span>Discover</button>
+  <button class="navItem" data-page="favorites" onclick="showPage('favorites')"><span class="navIcon">♡</span>Favorites</button>
+  <button class="navItem" data-page="avatar" onclick="showPage('avatar')"><span class="navIcon">♟</span>Avatar</button>
+  <button class="navItem" data-page="profile" onclick="showPage('profile')"><span class="navIcon">◉</span>Profile</button>
+  <div class="navLabel navLabelMore">My World</div>
+  <button class="navItem" data-page="achievements" onclick="showPage('achievements')"><span class="navIcon">✦</span>Achievements</button>
+  <button class="navItem" data-page="notifications" onclick="showPage('notifications')"><span class="navIcon">♢</span>Notifications</button>
+  <button class="navItem" data-page="sender" onclick="showPage('sender')"><span class="navIcon">↥</span>Sender</button>
+  <button class="navItem" data-page="premium" onclick="showPage('premium')"><span class="navIcon">◆</span>Membership</button>
+  <button class="navItem" data-page="robux" onclick="showPage('robux')"><span class="navIcon">⬡</span>Robux</button>
+  <div class="sidebarFoot">Moblox 2.0<br>Public Roblox data · Local app features</div>
+ </aside>
+ <main class="content">
+  <section class="page active page-home" id="page-home">
+   <div class="peopleHeader">
+    <div><h2 id="homeFriendsTitle">Friends (0)</h2><p>Public profile shortcuts saved in Moblox 2.0</p></div>
+    <button class="addFriendHeaderBtn" type="button" onclick="openAddFriends()">＋ Add</button>
+   </div>
+   <div class="peopleRail" id="homeFriends" aria-label="Public profile shortcuts">
+    <div class="peopleLoading">Click ＋ Add to search for and save a friend here.</div>
+   </div>
+   <div class="sectionRow homeSectionRow"><h2>Recommended For You</h2><button class="textLink" onclick="showPage('discover')">See all&nbsp; ›</button></div>
+   <div class="gameGrid homeRecommendedGrid" id="homeGames"><div class="loadingGrid">Loading Roblox experiences…</div></div>
+   <div class="sectionRow homeSectionRow continueHeading"><h2 id="recentSectionTitle">Continue</h2><button class="textLink" onclick="showPage('discover')">Explore&nbsp; ›</button></div>
+   <div class="gameGrid continueRail" id="recentGames"><div class="emptyState" style="grid-column:1/-1">Games you launch from Moblox 2.0 will appear here.</div></div>
+   <div class="sectionRow homeSectionRow"><h2>Your Favorites</h2><button class="textLink" onclick="showPage('favorites')">View all&nbsp; ›</button></div>
+   <div class="gameGrid homeFavoritesGrid" id="homeFavorites"><div class="emptyState" style="grid-column:1/-1">Save experiences with the ♡ button to build your library.</div></div>
+  </section>
+  <section class="page" id="page-discover">
+   <div class="pageHeading"><div><h1>Discover</h1><p>Search and explore public Roblox experiences.</p></div></div>
+   <div class="searchPanel"><input class="discoverSearch" id="discoverSearch" placeholder="Search games by name" onkeydown="if(event.key==='Enter')searchGames()"><button class="searchAction" onclick="searchGames()">Search</button></div>
+   <div class="categoryHeading">Explore by category</div>
+   <div class="categoryChips" id="categoryChips">
+    <button class="categoryChip active" data-category="All" onclick="searchCategory('All',this)">All</button>
+    <button class="categoryChip" data-category="Roleplay" onclick="searchCategory('Roleplay',this)">Roleplay</button>
+    <button class="categoryChip" data-category="Obby" onclick="searchCategory('Obby',this)">Obby</button>
+    <button class="categoryChip" data-category="Simulator" onclick="searchCategory('Simulator',this)">Simulator</button>
+    <button class="categoryChip" data-category="Horror" onclick="searchCategory('Horror',this)">Horror</button>
+    <button class="categoryChip" data-category="Racing" onclick="searchCategory('Racing',this)">Racing</button>
+    <button class="categoryChip" data-category="Adventure" onclick="searchCategory('Adventure',this)">Adventure</button>
+    <button class="categoryChip" data-category="Fighting" onclick="searchCategory('Fighting',this)">Fighting</button>
+   </div>
+   <div class="sortTabs"><button class="sortTab active" data-sort="top-playing-now" onclick="selectSort(this,'top-playing-now')">Top Playing Now</button><button class="sortTab" data-sort="top-trending" onclick="selectSort(this,'top-trending')">Trending</button><button class="sortTab" data-sort="up-and-coming" onclick="selectSort(this,'up-and-coming')">Up & Coming</button></div>
+   <div class="gameGrid" id="discoverGames"><div class="loadingGrid">Loading experiences…</div></div>
+  </section>
+  <section class="page" id="page-avatar">
+   <div class="pageHeading"><div><h1>Avatar</h1><p>View the public Roblox avatar connected to your Moblox 2.0 profile.</p></div><button class="secondaryBtn" onclick="showPage(&quot;profile&quot;)">Open Profile</button></div>
+   <div id="avatarContent"></div>
+  </section>
+  <section class="page" id="page-profile">
+   <div class="pageHeading"><div><h1>Profile</h1><p>Connect a public Roblox username to show your avatar and public profile details. No Roblox password is needed.</p></div></div>
+   <div id="profileContent"><div class="profileLoading">Loading profile…</div></div>
+  </section>
+  <section class="page" id="page-game">
+   <div class="pageHeading"><div><h1>Game Details</h1><p>View public experience information before launching it in Roblox.</p></div><button class="secondaryBtn" onclick="showPage('discover')">‹ Back to Games</button></div>
+   <div id="gameDetailContent"><div class="profileLoading">Choose a game to view its details.</div></div>
+  </section>
+  <section class="page" id="page-favorites">
+   <div class="pageHeading"><div><h1>Favorites</h1><p>Your saved Roblox experiences on this device.</p></div><button class="secondaryBtn" onclick="showPage('discover')">Discover games</button></div>
+   <div class="gameGrid" id="favoritesGrid"><div class="loadingGrid">Loading favorites…</div></div>
+  </section>
+  <section class="page" id="page-achievements">
+   <div class="pageHeading"><div><h1>Achievements</h1><p>Milestones earned while using Moblox 2.0. These are app achievements, not Roblox badges.</p></div><div class="achievementCount" id="achievementCount">0 unlocked</div></div>
+   <div class="achievementGrid" id="achievementsGrid"></div>
+  </section>
+  <section class="page" id="page-notifications">
+   <div class="pageHeading"><div><h1>Notifications</h1><p>Updates from your activity in Moblox 2.0.</p></div><button class="secondaryBtn" onclick="markAllNotificationsRead()">Mark all as read</button></div>
+   <div class="notificationList" id="notificationsList"></div>
+  </section>
+  <section class="page" id="page-sender">
+   <div class="pageHeading"><div><h1>Sender</h1><p>Choose a public Roblox profile and record a send preview using your local app balance.</p></div></div>
+   <div class="senderOverview">
+    <div class="senderOverviewIcon">↥</div>
+    <div class="senderOverviewCopy"><div class="detailEyebrow">MOBLOX 2.0 SENDER</div><h2>Send app balance</h2><p>Search a public Roblox username, choose an amount, and review the in-app sender record.</p><div class="senderBalanceLine">Available app balance <b>⬡ <span id="senderPageBalance">125,000</span></b></div></div>
+    <button class="senderOpenButton" onclick="openSend()">↥ Send</button>
+   </div>
+   <div class="sectionRow"><h2>Recent sender activity</h2><span class="localTag">LOCAL APP RECORDS</span></div>
+   <div class="senderActivityList" id="senderActivityList"><div class="transactionEmpty">No sender activity recorded yet.</div></div>
+   <p class="senderDisclaimer">Sender entries are saved only in Moblox 2.0. They do not transfer real Robux or change a Roblox account.</p>
+  </section>
+  <section class="page" id="page-premium">
+   <div class="pageHeading"><div><h1>Membership</h1><p>Current Roblox membership information and official links.</p></div></div>
+   <div class="premiumCard">
+    <div class="premiumGem">◆</div><div class="premiumEyebrow">CURRENT ROBLOX MEMBERSHIP</div><h2>Roblox Plus</h2>
+    <p>Roblox Plus is Roblox’s current subscription option. Review official benefits and plans directly on Roblox. Moblox 2.0 does not read private subscription details or sell memberships.</p>
+    <div class="premiumStatus"><span class="statusDot"></span> Membership status is not connected</div>
+    <button class="buy" onclick="openRobloxPlus()">View official Roblox Plus plans ↗</button>
+    <div class="small premiumFoot">New Roblox Premium subscriptions stopped being available on April 30, 2026. Existing members may keep their current subscription. Membership purchases and management happen only on Roblox.</div>
+   </div>
+   <div class="premiumBenefits"><div><b>Current plans</b><span>See Roblox Plus plans on the official Roblox website.</span></div><div><b>Existing Premium</b><span>Legacy Premium subscriptions may continue for existing members.</span></div><div><b>Clear status</b><span>This app will not guess or display private subscription information.</span></div></div>
+  </section>
+  <section class="page" id="page-robux">
+   <div class="pageHeading"><div><h1>Robux</h1><p>Manage your Moblox 2.0 balance and package options.</p></div></div>
+   <div class="robuxHero"><div><h2>Your Moblox 2.0 balance</h2><p>Local app balance · not your Roblox account balance</p></div><div class="robuxHeroActions"><div class="robuxValue">⬡ <span id="robuxPageBalance">125,000</span></div><button class="robuxSettingsButton" onclick="openSettings()">⚙ Settings</button></div></div>
+   <div class="sectionRow"><h2>Packages</h2></div>
+   <div class="packageGrid" id="pkglist"></div>
+   <div class="robuxNote">Package buttons add demo balance inside this app only. No purchase or real Robux transfer takes place.</div>
+   <div class="sectionRow transactionHeading"><h2>Transaction history</h2><span class="localTag">LOCAL APP RECORDS</span></div>
+   <div class="transactionPanel"><div class="transactionHeader"><span>Activity</span><span>Amount</span><span>Date</span></div><div id="transactionHistory"></div></div>
+   <div class="small transactionNote">These entries record changes made inside Moblox 2.0 only. They are not Roblox purchase receipts or transaction records.</div>
+  </section>
+ </main>
+</div>
+
+<div class="overlay" id="addFriendsOverlay" onclick="if(event.target===this)closeAddFriends()"><div class="modal sendModal addFriendsModal">
+ <div class="mhead">＋ Add Friends <span class="right">Public Roblox profiles</span><button class="x" type="button" onclick="closeAddFriends()">×</button></div>
+ <p class="addFriendHelp">Search a Roblox username and press Add. This saves the public profile only in your Moblox 2.0 Friends list; it does not send an official Roblox friend request.</p>
+ <div class="searchRow"><input class="input" id="addFriendUsername" maxlength="24" autocomplete="off" placeholder="Enter Roblox username" onkeydown="if(event.key==='Enter'){event.preventDefault();searchFriendsToAdd(true)}"><button class="searchGo" id="addFriendSearchButton" type="button" onclick="searchFriendsToAdd(true)">Search</button></div>
+ <div class="addFriendSearchStatus" id="addFriendSearchStatus" aria-live="polite">Enter a Roblox username to search.</div>
+ <div class="addFriendResults" id="addFriendSearchResults" aria-live="polite"></div>
+ </div></div>
+
+<div class="overlay" id="friendViewOverlay" onclick="if(event.target===this)closeFriendView()"><div class="modal sendModal friendViewModal">
+ <div class="mhead">Friend Profile View <button class="x" type="button" onclick="closeFriendView()">×</button></div>
+ <div id="friendViewContent" class="friendViewContent"><div class="addFriendEmpty">Loading public profile…</div></div>
+ </div></div>
+
+<div class="overlay" id="sendOverlay" onclick="if(event.target===this)closeSend()"><div class="modal sendModal">
+ <div class="mhead">↗ Sender Preview <span class="right" id="sendBalancePill">⬡ 125,000</span><button class="x" onclick="closeSend()">×</button></div>
+ <div class="sendStep" id="sendStepSearch">
+  <div class="searchRow"><input class="input" id="search" placeholder="Search Roblox username" oninput="searchUsers()" onkeydown="if(event.key==='Enter'){event.preventDefault();searchUsers(true)}"><button class="searchGo" id="searchGo" type="button" onclick="searchUsers(true)">Search</button></div>
+  <div class="sub" id="sub">Public Roblox profiles</div><div class="friends" id="friends"></div>
+  <div class="sendFoot">In-app sender preview only. It cannot send Robux to Roblox accounts.</div>
+ </div>
+ <div class="sendStep" id="sendStepAmount" style="display:none">
+  <button class="backBtn" onclick="showSendStep('search')" style="background:transparent;border:0;color:#d8dbe3;padding:4px 0 8px">‹ Back</button>
+  <div class="recipientCard"><img id="recipientAvatar" class="recipientAvatar" src="" alt=""><div><b id="recipientName"></b><div class="small" id="recipientHandle"></div></div></div>
+  <div class="amountEntry"><span>⬡</span><input id="sendAmount" type="number" min="1" step="1" placeholder="0" inputmode="numeric"></div>
+  <div class="quickAmounts"><button onclick="setSendAmount(25)">25</button><button onclick="setSendAmount(50)">50</button><button onclick="setSendAmount(100)">100</button><button onclick="setSendAmount(200)">200</button></div>
+  <button class="nextSend" onclick="reviewSend()">Next</button>
+ </div>
+ <div class="sendStep" id="sendStepReview" style="display:none">
+  <button class="backBtn" onclick="showSendStep('amount')" style="background:transparent;border:0;color:#d8dbe3;padding:4px 0 8px">‹ Back</button>
+  <div class="reviewAvatarWrap"><img id="reviewAvatar" class="reviewAvatar" src="" alt=""></div>
+  <div class="reviewName" id="reviewName"></div><div class="small reviewHandle" id="reviewHandle" style="text-align:center"></div>
+  <div class="reviewAmount" id="reviewAmount">⬡ 0</div>
+  <div class="reviewLine">Recipient <b id="reviewRecipient"></b></div><div class="reviewLine">Amount <b id="reviewTotal"></b></div>
+  <button class="nextSend" onclick="sendLocal()">Confirm in-app</button>
+ </div>
+ <div class="sendStep" id="sendStepSending" style="display:none"><div class="sendingOrb">⬡</div><div class="sendingTitle">Recording in app…</div><div class="sendingAmount" id="sendingAmount"></div><div class="sendProgress"><div id="sendProgressBar"></div></div></div>
+ <div class="sendStep" id="sendStepDone" style="display:none"><div class="doneMark">✓</div><div class="sendingTitle">Recorded in Moblox 2.0</div><div class="sendingAmount" id="doneAmount"></div><div class="sendFoot">This was saved only in this app. No Robux was transferred to Roblox.</div><button class="nextSend" onclick="closeSend()">Done</button></div>
+ </div></div>
+
+<div class="overlay" id="settingsOverlay" onclick="if(event.target===this)closeSettings()"><div class="modal">
+ <div class="mhead">⚙ Settings <span class="right">Balance: <b id="settingsBalance">125,000</b></span><button class="x" onclick="closeSettings()">×</button></div>
+ <div class="settingBlock"><div class="settingTitle">In-app balance</div><div class="settingRow"><input class="input" id="balanceInput" type="number" min="0" step="1" placeholder="Enter balance"><button class="buy" onclick="saveBalance()">Save</button></div><div class="settingRow"><button class="secondaryBtn" onclick="adjustBalance(10000)">+ 10,000</button><button class="secondaryBtn" onclick="adjustBalance(100000)">+ 100,000</button></div></div>
+ <div class="settingBlock"><div class="settingTitle">Sender</div><label class="toggleRow"><span>Ask before recording a send</span><input id="confirmSendToggle" type="checkbox" checked></label><div class="small">Only affects the local sender preview. It does not connect to Roblox transactions.</div></div>
+ </div></div>
+<div class="loading" id="loading"><div class="loadcard"><div style="font-size:28px;margin-bottom:8px">R</div><b id="loadtitle">Opening Roblox…</b><p class="small" id="loadtext">If Roblox Player is installed, it should start shortly.</p><div class="progress"><div class="bar" id="bar"></div></div><button class="buy" style="margin-top:17px;width:100%" onclick="closeLoading()">Close</button></div></div>
+
+
+<div class="overlay" id="signinOverlay" role="dialog" aria-modal="true" aria-labelledby="signinTitle"
+     onclick="if(event.target===this)closeSignin()">
+ <div class="modal signinModal">
+  <div class="mhead">
+   <span id="signinTitle">◉ Connect Roblox Profile</span>
+   <span class="right">USERNAME ONLY</span>
+   <button class="x" type="button" aria-label="Close sign-in" onclick="closeSignin()">×</button>
+  </div>
+  <form id="signinForm" onsubmit="event.preventDefault();signIn();">
+   <label class="sub" for="displayNameInput">Roblox username</label>
+   <input class="input" id="displayNameInput" name="username" type="text"
+          maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="Enter exact Roblox username" required>
+   <p class="small signinHelp">This connects the public profile and avatar to this app on this device. It does not sign in to Roblox itself. Never enter your Roblox password or verification code here.</p>
+   <div id="signinStatus" class="signinStatus" role="status" aria-live="polite"></div>
+   <div class="signinActions">
+    <button class="secondaryBtn" type="button" onclick="closeSignin()">Cancel</button>
+    <button class="buy" id="signinSubmit" type="submit">Connect Profile</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const packages=[{amount:24000,bonus:'+4,500 bonus'},{amount:11000,bonus:'+1,000 bonus'},{amount:5250,bonus:'+750 bonus'},{amount:3625,bonus:'+475 bonus'},{amount:2000,bonus:'+300 bonus'},{amount:1000,bonus:'+200 bonus'},{amount:500,bonus:'+100 bonus'}];
+let appBalance=Number(localStorage.getItem('rw_balance')||'125000');
+let currentName=localStorage.getItem('rw_name')||'';
+let currentUserId=localStorage.getItem('rw_user_id')||'';
+let selectedUser=null, userSearchTimer=null, userSearchToken=0;
+let currentSort='top-playing-now';
+let currentViewedGame=null, profileInfo=null, gameDetailToken=0, profileLoadToken=0;
+let addFriendSearchTimer=null, addFriendSearchToken=0;
+let friendViewLoadToken=0;
+let publicProfileLoadToken=0;
+
+function acceptDisclaimer(){if(!$('agree').checked){alert('Please tick “I understand” to continue.');return;}$('disclaimer').remove();}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.navItem').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const page=$('page-'+name);if(page)page.classList.add('active');if(name==='avatar')renderAvatar();if(name==='profile')renderProfile();if(name==='robux'){refreshBalance();renderTransactionHistory();}if(name==='discover'&&!$('discoverGames').dataset.loaded)loadGames('sort',currentSort,'discoverGames');if(name==='favorites')renderFavorites();if(name==='achievements')renderAchievements();if(name==='notifications')renderNotifications();if(name==='sender'){refreshBalance();renderSenderPage();}if(name==='home'){renderDashboard();renderHomePeople();renderRecent();renderHomeFavorites();}}
+function searchFromHeader(){const q=$('globalGameSearch').value.trim();if(!q)return;showPage('discover');$('discoverSearch').value=q;searchGames();}
+function selectSort(button,sort){currentSort=sort;document.querySelectorAll('.sortTab').forEach(b=>b.classList.toggle('active',b===button));document.querySelectorAll('.categoryChip').forEach(b=>b.classList.toggle('active',b.dataset.category==='All'));$('discoverSearch').value='';loadGames('sort',sort,'discoverGames');}
+function numberText(n){if(n===undefined||n===null||n==='')return'';const v=Number(n);if(!Number.isFinite(v))return String(n);if(v>=1e6)return (v/1e6).toFixed(1)+'M';if(v>=1e3)return (v/1e3).toFixed(1)+'K';return v.toLocaleString('en-US');}
+function safeImageUrl(value){if(typeof value!=='string'||!value.startsWith('https://'))return'';try{const u=new URL(value);if(u.hostname.endsWith('rbxcdn.com')||u.hostname.endsWith('roblox.com'))return value;}catch{}return'';}
+function collectGames(root){const found=[],seen=new Set(),visited=new WeakSet();function walk(node){if(!node||typeof node!=='object')return;if(visited.has(node))return;visited.add(node);if(!Array.isArray(node)){const name=node.name||node.title||node.displayName;const place=node.rootPlaceId||node.placeId||node.rootPlaceID||node.placeID;const universe=node.universeId||node.universeID||node.universe_id;const pid=Number(place||0),uid=Number(universe||0);if(name&&(pid>0||uid>0)){const key=String(uid||pid);if(!seen.has(key)){seen.add(key);const cr=node.creatorName||node.creatorDisplayName||(typeof node.creator==='string'?node.creator:(node.creator&&node.creator.name))||'';found.push({name:String(name),placeId:pid||0,universeId:uid||0,creator:String(cr),players:node.playerCount??node.playing??node.concurrentUsers??node.players??null,visits:node.visits??node.totalVisits??null,maxPlayers:node.maxPlayers??null,genre:node.genre??node.genreName??'',upVotes:node.totalUpVotes??node.upVotes??null,downVotes:node.totalDownVotes??node.downVotes??null,image:safeImageUrl(node.imageUrl||node.thumbnailUrl||node.iconImageUrl||node.universeAvatarImage||node.thumbnail||node.icon||''),description:node.description||'',created:node.created||'',updated:node.updated||''});}}}for(const val of Object.values(node))if(val&&typeof val==='object')walk(val);}walk(root);return found;}
+function makeGameCard(game){
+ const card=document.createElement('article');card.className='gameCard';
+ const art=document.createElement('div');art.className='gameArt';
+ const imageUrl=game.image||(game.universeId?'/api/gameicon?universeId='+encodeURIComponent(game.universeId):'');
+ if(imageUrl){const img=document.createElement('img');img.src=imageUrl;img.alt=game.name;img.loading='lazy';img.onerror=()=>{if(game.universeId&&img.src.indexOf('/api/gameicon')<0)loadGameIcon(img,game.universeId);else img.remove();};art.append(img);}
+ else{const ph=document.createElement('div');ph.className='artPlaceholder';ph.textContent='R';art.append(ph);}
+ const fav=document.createElement('button');fav.className='favoriteToggle'+(isFavorite(game)?' saved':'');fav.type='button';fav.title=isFavorite(game)?'Remove from favorites':'Add to favorites';fav.setAttribute('aria-label',fav.title);fav.textContent=isFavorite(game)?'♥':'♡';fav.onclick=e=>{e.stopPropagation();toggleFavorite(game);fav.classList.toggle('saved',isFavorite(game));fav.textContent=isFavorite(game)?'♥':'♡';fav.title=isFavorite(game)?'Remove from favorites':'Add to favorites';};art.append(fav);
+ const info=document.createElement('div');info.className='gameInfo';
+ const title=document.createElement('div');title.className='gameName';title.textContent=game.name;title.title=game.name;
+ const meta=document.createElement('div');meta.className='gameMeta';meta.textContent=game.creator?'By '+game.creator:'Roblox experience';
+ const bottom=document.createElement('div');bottom.className='gameBottom';const stat=document.createElement('span');stat.className='gameStat';
+ if(game.players!==null&&game.players!==undefined)stat.textContent=numberText(game.players)+' playing';else if(game.upVotes!==null&&game.downVotes!==null){const total=Number(game.upVotes)+Number(game.downVotes);stat.textContent=total?Math.round(Number(game.upVotes)/total*100)+'% liked':'';}else stat.textContent='Experience';
+ const buttons=document.createElement('div');buttons.className='gameButtons';const view=document.createElement('button');view.className='viewBtn';view.textContent='View';view.onclick=()=>viewGame(game);const play=document.createElement('button');play.className='playBtn';play.textContent='▶ Play';play.disabled=!(game.placeId>0);play.onclick=()=>playGame(game);buttons.append(view,play);bottom.append(stat,buttons);info.append(title,meta,bottom);card.append(art,info);return card;
+}
+function addDetailStat(grid,label,value){const box=document.createElement('div');box.className='detailStat';const strong=document.createElement('b');strong.textContent=value===undefined||value===null||value===''?'—':String(value);const span=document.createElement('span');span.textContent=label;box.append(strong,span);grid.append(box);}
+function openRobloxGamePage(game){if(!game||!game.placeId)return;const url='https://www.roblox.com/games/'+encodeURIComponent(game.placeId);if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openGamePage',placeId:String(game.placeId)});else window.open(url,'_blank','noopener');}
+function viewGame(game){if(!game)return;currentViewedGame=game;showPage('game');renderGameDetails(game);if(game.universeId)loadFullGameDetails(game);}
+function renderGameDetails(game){const box=$('gameDetailContent');box.innerHTML='';const hero=document.createElement('div');hero.className='gameDetailHero';const img=document.createElement('img');img.className='gameDetailArt';img.alt=game.name+' thumbnail';img.src=game.image||(game.universeId?'/api/gameicon?universeId='+encodeURIComponent(game.universeId):'');if(!img.src)img.style.display='none';img.onerror=()=>{if(game.universeId)img.src='/api/gameicon?universeId='+encodeURIComponent(game.universeId);};const copy=document.createElement('div');copy.className='gameDetailCopy';const eye=document.createElement('div');eye.className='detailEyebrow';eye.textContent='PUBLIC ROBLOX EXPERIENCE';const title=document.createElement('h2');title.textContent=game.name;const creator=document.createElement('div');creator.className='gameMeta';creator.style.fontSize='12px';creator.textContent=game.creator?'Created by '+game.creator:'Public Roblox experience';const desc=document.createElement('p');desc.id='gameDetailDescription';desc.textContent=game.description||'Open the experience page on Roblox to read the full description and latest updates.';const actions=document.createElement('div');actions.className='profileActions';const play=document.createElement('button');play.className='buy';play.textContent='▶ Play';play.disabled=!(game.placeId>0);play.onclick=()=>playGame(currentViewedGame||game);const fav=document.createElement('button');fav.className='secondaryBtn';fav.textContent=isFavorite(game)?'♥ Saved to Favorites':'♡ Add to Favorites';fav.onclick=()=>{toggleFavorite(game);fav.textContent=isFavorite(game)?'♥ Saved to Favorites':'♡ Add to Favorites';};const official=document.createElement('button');official.className='secondaryBtn';official.textContent='Open Roblox Page';official.onclick=()=>openRobloxGamePage(currentViewedGame||game);actions.append(play,fav,official);copy.append(eye,title,creator,desc,actions);hero.append(img,copy);const grid=document.createElement('div');grid.className='detailMetaGrid';addDetailStat(grid,'Currently Playing',game.players!==null?numberText(game.players):'Not available');addDetailStat(grid,'Total Visits',game.visits!==null?numberText(game.visits):'Not available');addDetailStat(grid,'Max Players',game.maxPlayers||'Not available');let rating='Not available';if(game.upVotes!==null&&game.downVotes!==null){const total=Number(game.upVotes)+Number(game.downVotes);if(total)rating=Math.round(Number(game.upVotes)/total*100)+'%';}addDetailStat(grid,'Like Ratio',rating);addDetailStat(grid,'Genre',game.genre||'Not listed');addDetailStat(grid,'Created',formatProfileDate(game.created));addDetailStat(grid,'Last Updated',formatProfileDate(game.updated));const info=document.createElement('div');info.className='small';info.style.marginTop='8px';info.textContent='Information is retrieved from public Roblox experience data when available. Player counts and availability can change.';box.append(hero,grid,info);}
+async function loadFullGameDetails(game){const token=++gameDetailToken;try{const data=await requestJson('/api/game/details?universeId='+encodeURIComponent(game.universeId));if(token!==gameDetailToken||!currentViewedGame||String(currentViewedGame.universeId)!==String(game.universeId))return;const d=(data.data||[])[0];if(!d)return;currentViewedGame={...currentViewedGame,name:d.name||currentViewedGame.name,description:d.description||currentViewedGame.description,players:d.playing??currentViewedGame.players,visits:d.visits??currentViewedGame.visits,maxPlayers:d.maxPlayers??currentViewedGame.maxPlayers,created:d.created||currentViewedGame.created,updated:d.updated||currentViewedGame.updated,genre:d.genre||currentViewedGame.genre,creator:d.creator?.name||currentViewedGame.creator,placeId:d.rootPlaceId||currentViewedGame.placeId};renderGameDetails(currentViewedGame);}catch(e){/* The card information remains available if details are temporarily unavailable. */}}
+function loadGameIcon(img,universeId){if(!universeId)return;const replacement='/api/gameicon?universeId='+encodeURIComponent(universeId);if(img.src!==location.origin+replacement)img.src=replacement;}
+function renderGames(containerId,games){const box=$(containerId);box.innerHTML='';if(!games.length){box.innerHTML='<div class="emptyState" style="grid-column:1/-1">No matching public experiences were returned.<br><a href="https://www.roblox.com/discover" target="_blank" rel="noopener">Open Roblox Discover ↗</a></div>';return;}games.forEach(g=>box.append(makeGameCard(g)));}
+async function requestJson(url){const r=await fetch(url,{signal:AbortSignal.timeout(22000)});const raw=await r.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{throw new Error('Roblox returned an unreadable response.');}if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return data;}
+const gameLoadTokens={};function showGameSkeletons(box,count=8){box.innerHTML='';for(let i=0;i<count;i++){const sk=document.createElement('div');sk.className='gameSkeleton';sk.innerHTML='<div class="skeletonArt"></div><div class="skeletonLine wide"></div><div class="skeletonLine"></div>';box.append(sk);}}
+async function loadGames(mode='sort',value='top-playing-now',containerId='homeGames'){const box=$(containerId);const token=(gameLoadTokens[containerId]||0)+1;gameLoadTokens[containerId]=token;box.dataset.loaded='1';showGameSkeletons(box,containerId==='homeGames'?8:12);try{let data;if(mode==='search'){data=await requestJson('/api/games/search?q='+encodeURIComponent(value));}else{data=await requestJson('/api/explore/content?sortId='+encodeURIComponent(value));}let games=collectGames(data);if(!games.length&&mode==='sort'){const fallback=await requestJson('/api/games/search?q='+encodeURIComponent(value==='top-trending'?'trending popular games':'popular games'));games=collectGames(fallback);}if(gameLoadTokens[containerId]!==token)return;renderGames(containerId,games.slice(0,containerId==='homeGames'?10:24));}catch(e){if(gameLoadTokens[containerId]!==token)return;box.innerHTML='';const err=document.createElement('div');err.className='emptyState';err.style.gridColumn='1/-1';const message=document.createElement('div');message.textContent='Could not load public Roblox experiences. Check your connection and try again.';const retry=document.createElement('button');retry.className='secondaryBtn retryBtn';retry.textContent='Retry';retry.onclick=()=>loadGames(mode,value,containerId);const link=document.createElement('a');link.href='https://www.roblox.com/discover';link.target='_blank';link.rel='noopener';link.textContent='Open Roblox Discover ↗';err.append(message,retry,document.createElement('br'),link);box.append(err);}}
+function searchGames(){const q=$('discoverSearch').value.trim();document.querySelectorAll('.categoryChip').forEach(b=>b.classList.toggle('active',b.dataset.category==='All'&&!q));if(!q){loadGames('sort',currentSort,'discoverGames');return;}loadGames('search',q,'discoverGames');}
+function searchCategory(category,button){document.querySelectorAll('.categoryChip').forEach(b=>b.classList.toggle('active',b===button));if(category==='All'){$('discoverSearch').value='';loadGames('sort',currentSort,'discoverGames');}else{$('discoverSearch').value=category;loadGames('search',category+' games','discoverGames');}}
+function playGame(game){if(!game||!game.placeId){alert('This result does not include a playable place ID. Open Roblox Discover to find it.');return;}rememberRecent(game);addNotification('Game launched',game.name+' was opened through Roblox Player.','game');$('loadtitle').textContent='Opening '+game.name+'…';$('loadtext').textContent='Starting the official Roblox Player if it is installed.';$('loading').style.display='flex';$('bar').style.width='0';setTimeout(()=>$('bar').style.width='100%',50);const msg={action:'launchGame',placeId:String(game.placeId)};if(window.chrome&&window.chrome.webview){window.chrome.webview.postMessage(msg);}else{window.location.href='roblox://placeId='+encodeURIComponent(game.placeId);setTimeout(()=>{const link=document.createElement('a');link.href='https://www.roblox.com/games/start?placeId='+encodeURIComponent(game.placeId);link.textContent='Open the Roblox game page';link.target='_blank';link.rel='noopener';$('loadtext').innerHTML='If Roblox Player did not start, use this link: ';$('loadtext').append(link);},1200);}setTimeout(closeLoading,3500);}
+function rememberRecent(game){let items=[];try{items=JSON.parse(localStorage.getItem('rw_recent')||'[]')}catch{}items=[game,...items.filter(x=>String(x.placeId)!==String(game.placeId))].slice(0,12);localStorage.setItem('rw_recent',JSON.stringify(items));renderRecent();renderDashboard();checkAchievements();}
+function renderRecent(){let items=[];try{items=JSON.parse(localStorage.getItem('rw_recent')||'[]')}catch{}const box=$('recentGames');if(!box)return;box.innerHTML='';if(!items.length){box.innerHTML='<div class="emptyState" style="grid-column:1/-1">Games you launch from Moblox 2.0 will appear here.</div>';return;}items.slice(0,12).forEach(g=>box.append(makeGameCard(g)));}
+function closeLoading(){$('loading').style.display='none';}
+function openRobloxAvatarEditor(){if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openAvatarEditor'});else window.open('https://www.roblox.com/my/avatar','_blank','noopener');}
+function openPublicProfile(){if(!currentUserId)return;if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openPublicProfile',userId:String(currentUserId)});else window.open('https://www.roblox.com/users/'+encodeURIComponent(currentUserId)+'/profile','_blank','noopener');}
+function renderAvatar(){const box=$('avatarContent');if(!box)return;box.innerHTML='';if(!currentName||!currentUserId){const empty=document.createElement('div');empty.className='avatarPanel avatarEmpty';empty.innerHTML='<div class="bigIcon">♟</div><h3>Connect Your Avatar</h3><p>Connect a public Roblox username from your Profile page to load its public avatar preview.</p><button class="buy" type="button" onclick="showPage(&quot;profile&quot;)">Open Profile</button>';box.append(empty);return;}const panel=document.createElement('div');panel.className='avatarStudio';const left=document.createElement('div');left.className='avatarStageWrap';const stage=document.createElement('div');stage.className='avatarStage';stage.setAttribute('role','img');stage.setAttribute('aria-label','Interactive 3D-style stage displaying public Roblox avatar thumbnail');const glow=document.createElement('div');glow.className='avatarGlow';const img=document.createElement('img');img.className='avatarLarge avatarStageImage';img.src='/api/avatar?id='+encodeURIComponent(currentUserId)+'&type=avatar';img.alt='Public Roblox avatar full-body thumbnail';const platform=document.createElement('div');platform.className='avatarPlatform';stage.append(glow,img,platform);let dragging=false,startX=0,base=0,rotation=0;stage.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;base=rotation;stage.setPointerCapture(e.pointerId);});stage.addEventListener('pointermove',e=>{if(!dragging)return;rotation=Math.max(-28,Math.min(28,base+(e.clientX-startX)*0.55));img.style.transform='rotateY('+rotation+'deg) rotateX(2deg)';});stage.addEventListener('pointerup',()=>dragging=false);stage.addEventListener('pointercancel',()=>dragging=false);const tip=document.createElement('div');tip.className='small avatarDragTip';tip.textContent='Drag left or right to tilt the avatar preview';left.append(stage,tip);const details=document.createElement('div');details.className='avatarStudioInfo';details.innerHTML='<div class="detailEyebrow">PUBLIC AVATAR PREVIEW</div>';const h=document.createElement('h2');h.textContent=profileInfo?.displayName||currentName;const p=document.createElement('p');p.textContent='@'+currentName+' · Roblox User ID '+currentUserId;const actions=document.createElement('div');actions.className='profileActions';const view=document.createElement('button');view.className='secondaryBtn';view.textContent='View Profile Details';view.onclick=()=>showPage('profile');const edit=document.createElement('button');edit.className='buy';edit.textContent='Open Roblox Avatar Editor';edit.onclick=openRobloxAvatarEditor;actions.append(view,edit);const limitation=document.createElement('div');limitation.className='avatarApiNotice';limitation.innerHTML='<b>3D preview access</b><span>This interactive stage uses Roblox’s public full-body avatar thumbnail. Roblox’s actual 3D avatar endpoint requires authorized API access, so this app does not present a 2D image as a real 3D model.</span>';details.append(h,p,actions,limitation);panel.append(left,details);box.append(panel);}
+function refreshAccount(){const label=$('topProfileLabel'),avatar=$('topProfileAvatar'),shortcut=$('profileTopButton');if(label)label.textContent=currentName?'@'+currentName:'Profile';if(avatar){if(currentName&&currentUserId){avatar.style.display='block';avatar.src='/api/avatar?id='+encodeURIComponent(currentUserId)+'&type=headshot';avatar.alt='Public Roblox avatar';}else{avatar.style.display='none';avatar.removeAttribute('src');avatar.alt='';}}if(shortcut)shortcut.title=currentName?'Open @'+currentName+' profile':'Open profile';}
+function formatProfileDate(value){if(!value)return'Not available';const d=new Date(value);if(Number.isNaN(d.getTime()))return'Not available';return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});}
+
+function openSignin(){
+ const overlay=$('signinOverlay'),input=$('displayNameInput'),status=$('signinStatus');
+ if(!overlay||!input)return;
+ overlay.style.display='flex';
+ if(status){status.textContent='';status.className='signinStatus';}
+ window.setTimeout(()=>{input.focus();input.select();},30);
+}
+function closeSignin(){
+ const overlay=$('signinOverlay');
+ if(overlay)overlay.style.display='none';
+}
+async function signIn(){
+ const input=$('displayNameInput'),status=$('signinStatus'),button=$('signinSubmit');
+ if(!input||!status||!button)return;
+ const username=input.value.trim();
+ status.className='signinStatus';
+ if(!username){status.textContent='Enter your Roblox username.';input.focus();return;}
+ if(username.length>20||/\s/.test(username)){status.textContent='Enter a valid Roblox username without spaces.';input.focus();return;}
+ button.disabled=true;
+ button.textContent='Checking username…';
+ status.textContent='Looking up the exact public username…';
+ try{
+  const response=await fetch('/api/search',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({usernames:[username],excludeBannedUsers:false}),
+   signal:AbortSignal.timeout(20000)
+  });
+  let payload={};
+  try{payload=await response.json();}catch{throw new Error('The profile service returned an unreadable response.');}
+  if(!response.ok)throw new Error(payload.error||('Profile lookup failed (HTTP '+response.status+').'));
+  const users=Array.isArray(payload.data)?payload.data:[];
+  const user=users.find(item=>String(item.name||item.username||'').toLowerCase()===username.toLowerCase());
+  if(!user){
+   status.className='signinStatus error';
+   status.textContent='That exact Roblox username was not found. Check the spelling and try again.';
+   return;
+  }
+  const id=String(user.id??user.userId??'');
+  const canonicalName=String(user.name??user.username??'');
+  if(!/^\d+$/.test(id)||!canonicalName){
+   throw new Error('The profile service did not return a valid public profile.');
+  }
+
+  currentName=canonicalName;
+  currentUserId=id;
+  profileInfo=null;
+  if(typeof removeConnectedProfileFromFriends==='function')removeConnectedProfileFromFriends();
+  localStorage.setItem('rw_name',currentName);
+  localStorage.setItem('rw_user_id',currentUserId);
+  if(typeof refreshAccount==='function')refreshAccount();
+  closeSignin();
+  if(typeof renderAvatar==='function')renderAvatar();
+  if(typeof renderProfile==='function')renderProfile(true);
+  if(typeof renderHomePeople==='function')renderHomePeople();
+  if(typeof addNotification==='function')addNotification(
+   'Profile connected',
+   'Public Roblox profile @'+currentName+' is connected on this device. No Roblox password was used.',
+   'profile'
+  );
+  if(typeof checkAchievements==='function')checkAchievements();
+ }catch(error){
+  status.className='signinStatus error';
+  status.textContent=error?.name==='TimeoutError'
+   ? 'The lookup timed out. Check your internet connection and try again.'
+   : (error?.message||'Could not load the public Roblox profile. Try again.');
+ }finally{
+  button.disabled=false;
+  button.textContent='Connect Profile';
+ }
+}
+function signOut(){
+ if(!currentName)return;
+ if(!confirm('Disconnect @'+currentName+' from this Moblox 2.0 app? Your local balance, friends shortcuts and app settings will remain saved.'))return;
+ currentName='';
+ currentUserId='';
+ profileInfo=null;
+ localStorage.removeItem('rw_name');
+ localStorage.removeItem('rw_user_id');
+ if(typeof refreshAccount==='function')refreshAccount();
+ if(typeof renderAvatar==='function')renderAvatar();
+ if(typeof renderProfile==='function')renderProfile();
+ if(typeof addNotification==='function')addNotification('Profile disconnected','The public profile connection was removed from this device.','profile');
+}
+
+async function renderProfile(force=false){const box=$('profileContent');if(!box)return;box.innerHTML='';if(!currentName||!currentUserId){const empty=document.createElement('div');empty.className='profileCard profileEmpty';empty.innerHTML='<div class="bigIcon">◉</div><h3>Welcome to your Profile</h3><p>Connect your public Roblox username to view your avatar and public profile details. This app remembers the connection on this device. You do not need to enter a Roblox password.</p><button class="buy" type="button" onclick="openSignin()">Sign In with Username</button>';box.append(empty);return;}const token=++profileLoadToken;const panel=document.createElement('div');panel.className='profileCard';const cover=document.createElement('div');cover.className='profileCover';const main=document.createElement('div');main.className='profileMain';const img=document.createElement('img');img.className='profileAvatar';img.src='/api/avatar?id='+encodeURIComponent(currentUserId)+'&type=avatar';img.alt='Public Roblox avatar';const identity=document.createElement('div');identity.className='profileIdentity';const nameRow=document.createElement('div');nameRow.className='profileNameRow';const nameAvatar=document.createElement('img');nameAvatar.className='profileNameAvatar';nameAvatar.src='/api/avatar?id='+encodeURIComponent(currentUserId)+'&type=headshot';nameAvatar.alt='Public Roblox avatar beside profile name';const name=document.createElement('h2');name.textContent=profileInfo?.displayName||currentName;nameRow.append(nameAvatar,name);const handle=document.createElement('div');handle.className='profileHandle';handle.textContent='@'+currentName+' · User ID '+currentUserId;const badge=document.createElement('span');badge.className='profileBadge';badge.textContent='PUBLIC PROFILE CONNECTED';const facts=document.createElement('div');facts.className='profileFacts';const joined=document.createElement('span');joined.className='profileFact';joined.textContent='Joined: '+formatProfileDate(profileInfo?.created);facts.append(joined);const desc=document.createElement('p');desc.className='profileDescription';desc.textContent=profileInfo?.description||'No public description provided.';const actions=document.createElement('div');actions.className='profileActions';const avatarBtn=document.createElement('button');avatarBtn.className='secondaryBtn';avatarBtn.textContent='View Avatar';avatarBtn.onclick=()=>showPage('avatar');const webBtn=document.createElement('button');webBtn.className='secondaryBtn';webBtn.textContent='Open Roblox Profile';webBtn.onclick=openPublicProfile;const refreshBtn=document.createElement('button');refreshBtn.className='secondaryBtn';refreshBtn.textContent='Refresh';refreshBtn.onclick=()=>renderProfile(true);const outBtn=document.createElement('button');outBtn.className='dangerBtn';outBtn.textContent='Sign Out';outBtn.onclick=signOut;actions.append(avatarBtn,webBtn,refreshBtn,outBtn);identity.append(nameRow,handle,badge,facts,desc,actions);main.append(img,identity);panel.append(cover,main);box.append(panel);
+ const localStats=document.createElement('div');localStats.className='profileStatsGrid';localStats.innerHTML='<div class="profileStat"><b>'+getFavorites().length+'</b><span>Saved games</span></div><div class="profileStat"><b>'+getRecent().length+'</b><span>Recently played</span></div><div class="profileStat"><b>'+getUnlockedAchievements().length+'</b><span>App achievements</span></div>';box.append(localStats);
+ const noteWrap=document.createElement('div');noteWrap.className='profileNotePanel';noteWrap.innerHTML='<b>Moblox 2.0 profile note</b><p>This note is stored locally in this app. It does not change your Roblox profile.</p><textarea id="profileLocalNote" maxlength="180" placeholder="Write a short note for your app profile…"></textarea><button class="secondaryBtn" onclick="saveProfileNote()">Save Note</button>';box.append(noteWrap);$('profileLocalNote').value=localStorage.getItem('rw_profile_note')||'';
+ if(!profileInfo||force){const status=document.createElement('div');status.className='small';status.style.marginTop='10px';status.textContent='Loading public profile details…';box.append(status);try{const data=await requestJson('/api/profile?id='+encodeURIComponent(currentUserId));if(token!==profileLoadToken||!currentUserId)return;profileInfo=data;renderProfile(false);}catch(e){if(token===profileLoadToken)status.textContent='Some public profile details could not be loaded. Your avatar and username are still available.';}}}
+function openAddFriends(){
+ const overlay=$('addFriendsOverlay');if(!overlay)return;
+ clearTimeout(addFriendSearchTimer);addFriendSearchToken++;
+ $('addFriendUsername').value='';$('addFriendSearchResults').innerHTML='';
+ $('addFriendSearchStatus').textContent='Enter a Roblox username to search.';
+ const button=$('addFriendSearchButton');button.disabled=false;button.textContent='Search';
+ overlay.style.display='flex';$('addFriendUsername').focus();
+}
+
+function closeFriendView(){friendViewLoadToken++;const overlay=$('friendViewOverlay');if(overlay)overlay.style.display='none';}
+async function openFriendView(person){
+ if(!person||!/^[0-9]+$/.test(String(person.id||'')))return;
+ const token=++friendViewLoadToken,overlay=$('friendViewOverlay'),content=$('friendViewContent');
+ if(!overlay||!content)return;
+ content.innerHTML='<div class="addFriendEmpty">Loading public profile…</div>';overlay.style.display='flex';
+ let profile={};
+ try{profile=await requestJson('/api/profile?id='+encodeURIComponent(person.id));}catch{profile={};}
+ if(token!==friendViewLoadToken)return;
+ const name=String(profile.displayName||person.displayName||profile.name||person.name||'Roblox User');
+ const username=String(profile.name||person.name||'');
+ content.innerHTML='';
+ const top=document.createElement('div');top.className='friendViewTop';
+ const avatar=document.createElement('img');avatar.className='friendViewAvatar';avatar.src='/api/avatar?id='+encodeURIComponent(person.id)+'&type=avatar';avatar.alt='Public avatar for @'+username;
+ const copy=document.createElement('div');copy.className='friendViewName';
+ const heading=document.createElement('h2');heading.textContent=name;
+ const handle=document.createElement('p');handle.textContent='@'+username+' · Public Roblox profile';copy.append(heading,handle);top.append(avatar,copy);
+ const description=document.createElement('p');description.className='friendViewDescription';description.textContent=profile.description||'No public description provided.';
+ const actions=document.createElement('div');actions.className='friendViewActions';
+ const open=document.createElement('button');open.type='button';open.className='secondaryBtn';open.textContent='Open Roblox Profile';open.onclick=()=>openPublicUserProfile(person.id);
+ const remove=document.createElement('button');remove.type='button';remove.className='dangerBtn';remove.textContent='Remove Friend';remove.onclick=()=>{
+  if(!isPublicPersonSaved(person.id)){closeFriendView();return;}
+  if(!confirm('Remove @'+username+' from your Moblox 2.0 Friends list? This does not change your Roblox Friends list.'))return;
+  removePublicPerson(person.id,username,true);closeFriendView();
+ };
+ const close=document.createElement('button');close.type='button';close.className='secondaryBtn';close.textContent='Close';close.onclick=closeFriendView;
+ actions.append(open,remove,close);content.append(top,description,actions);
+}
+
+function closeAddFriends(){
+ const overlay=$('addFriendsOverlay');if(overlay)overlay.style.display='none';
+ clearTimeout(addFriendSearchTimer);addFriendSearchToken++;
+}
+function searchFriendsToAdd(runNow=false){
+ clearTimeout(addFriendSearchTimer);
+ const input=$('addFriendUsername'),results=$('addFriendSearchResults'),status=$('addFriendSearchStatus'),button=$('addFriendSearchButton');
+ const q=(input?.value||'').trim().replace(/^@+/,''),token=++addFriendSearchToken;
+ results.innerHTML='';
+ if(!q){status.textContent='Enter a Roblox username to search.';button.disabled=false;button.textContent='Search';return;}
+ addFriendSearchTimer=setTimeout(async()=>{
+  if(token!==addFriendSearchToken)return;
+  status.textContent='Searching public Roblox profiles…';button.disabled=true;button.textContent='Searching…';
+  try{
+   const response=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({usernames:[q],excludeBannedUsers:false}),signal:AbortSignal.timeout(20000)});
+   const payload=await response.json();
+   if(!response.ok)throw new Error(payload.error||('HTTP '+response.status));
+   const users=(Array.isArray(payload.data)?payload.data:(Array.isArray(payload.users)?payload.users:[])).map(u=>({id:String(u.id??u.userId??u.user_id??''),name:String(u.name??u.username??u.userName??''),displayName:String(u.displayName??u.display_name??u.name??u.username??'')}))
+    .filter(u=>/^\d+$/.test(u.id)&&u.name&&(!currentUserId||u.id!==String(currentUserId)));
+   if(token!==addFriendSearchToken)return;
+   if(!users.length){status.textContent='No matching public profiles found.';return;}
+   status.textContent='Select a profile and press Add. ('+users.length+' result'+(users.length===1?'':'s')+')';
+   users.forEach(user=>{
+    const row=document.createElement('div');row.className='addFriendResult';
+    const image=document.createElement('img');image.src='/api/avatar?id='+encodeURIComponent(user.id)+'&type=headshot';image.alt='Avatar for @'+user.name;image.loading='lazy';
+    const copy=document.createElement('div');copy.className='addFriendResultCopy';
+    const display=document.createElement('strong');display.textContent=user.displayName||user.name;
+    const handle=document.createElement('small');handle.textContent='@'+user.name;copy.append(display,handle);
+    const add=document.createElement('button');add.type='button';add.className='addFriendAction';
+    const alreadySaved=isPublicPersonSaved(user.id);add.textContent=alreadySaved?'Added':'＋ Add';add.disabled=alreadySaved;
+    add.onclick=()=>{
+     if(currentUserId&&String(user.id)===String(currentUserId)){add.disabled=true;add.textContent='Your account';return;}
+     if(isPublicPersonSaved(user.id)){add.disabled=true;add.textContent='Added';return;}
+     rememberPublicPerson(user);
+     if(typeof addNotification==='function')addNotification('Friend added','@'+user.name+' was added to your Moblox 2.0 Friends list.','profile');
+     add.disabled=true;add.textContent='Added';
+     status.textContent='@'+user.name+' was added to Friends.';
+    };
+    row.append(image,copy,add);results.append(row);
+   });
+  }catch(error){if(token===addFriendSearchToken)status.textContent=(error&&error.message)?('Search failed: '+error.message):'Could not search profiles. Check your connection and try again.';}
+  finally{if(token===addFriendSearchToken){button.disabled=false;button.textContent='Search';}}
+ },runNow?0:250);
+}
+
+function openPublicUserProfile(userId){if(!/^\d+$/.test(String(userId||'')))return;if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openPublicProfile',userId:String(userId)});else window.open('https://www.roblox.com/users/'+encodeURIComponent(userId)+'/profile','_blank','noopener');}
+function saveProfileNote(){const note=$('profileLocalNote').value.trim();localStorage.setItem('rw_profile_note',note);addNotification('Profile note saved','Your local app profile note was updated.','profile');alert('Your Moblox 2.0 note was saved.');}
+function openRobloxAvatarEditor(){if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openAvatarEditor'});else window.open('https://www.roblox.com/my/avatar','_blank','noopener');}
+function openPublicProfile(){if(!currentUserId)return;if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openPublicProfile',userId:String(currentUserId)});else window.open('https://www.roblox.com/users/'+encodeURIComponent(currentUserId)+'/profile','_blank','noopener');}
+function refreshBalance(){const formatted=appBalance.toLocaleString('en-US');$('bal').textContent=formatted;$('robuxPageBalance').textContent=formatted;$('sendBalancePill').textContent='⬡ '+formatted;$('settingsBalance').textContent=formatted;if($('homeBalance'))$('homeBalance').textContent=formatted;if($('senderPageBalance'))$('senderPageBalance').textContent=formatted;}
+function renderPackages(){$('pkglist').innerHTML='';packages.forEach((p,i)=>{const card=document.createElement('div');card.className='packageCard';const left=document.createElement('div');const amount=document.createElement('div');amount.className='packageAmount';amount.textContent='⬡ '+p.amount.toLocaleString('en-US');const bonus=document.createElement('div');bonus.className='packageBonus';bonus.textContent=p.bonus;left.append(amount,bonus);const add=document.createElement('button');add.className='packageAdd';add.textContent='Add';add.onclick=()=>claimPackage(i);card.append(left,add);$('pkglist').append(card);});}
+function claimPackage(i){const amount=packages[i].amount;appBalance+=amount;localStorage.setItem('rw_balance',String(appBalance));recordTransaction('Package added',amount,'Local app package · '+amount.toLocaleString('en-US'));addNotification('Package added','+'+amount.toLocaleString('en-US')+' app balance was added locally.','robux');refreshBalance();renderTransactionHistory();renderDashboard();alert(amount.toLocaleString('en-US')+' local app balance added. This is not a real Robux purchase.');}
+function openSettings(){$('settingsOverlay').style.display='flex';$('balanceInput').value=appBalance;$('confirmSendToggle').checked=localStorage.getItem('rw_confirm_send')!=='false';refreshBalance();}
+function closeSettings(){$('settingsOverlay').style.display='none';}
+function saveBalance(){const v=Number($('balanceInput').value);if(!Number.isFinite(v)||v<0||!Number.isInteger(v)){alert('Enter a valid whole number.');return;}const delta=v-appBalance;appBalance=v;localStorage.setItem('rw_balance',String(v));if(delta!==0){recordTransaction('Balance adjusted',delta,'Manual in-app balance edit');addNotification('Balance updated','Your local app balance was adjusted by '+(delta>0?'+':'')+delta.toLocaleString('en-US')+'.','robux');}refreshBalance();renderTransactionHistory();renderDashboard();closeSettings();}
+function adjustBalance(n){appBalance+=n;localStorage.setItem('rw_balance',String(appBalance));recordTransaction('Balance adjusted',n,'Quick adjustment in Settings');$('balanceInput').value=appBalance;refreshBalance();renderTransactionHistory();renderDashboard();}
+$('confirmSendToggle').addEventListener('change',e=>localStorage.setItem('rw_confirm_send',String(e.target.checked)));
+function openSend(){$('sendOverlay').style.display='flex';showSendStep('search');$('search').focus();refreshBalance();}
+function closeSend(){$('sendOverlay').style.display='none';showSendStep('search');}
+function showSendStep(step){const ids={search:'sendStepSearch',amount:'sendStepAmount',review:'sendStepReview',sending:'sendStepSending',done:'sendStepDone'};Object.values(ids).forEach(id=>$(id).style.display='none');$(ids[step]).style.display='block';}
+function setSendAmount(n){$('sendAmount').value=n;}
+function searchUsers(runNow=false){clearTimeout(userSearchTimer);selectedUser=null;const q=$('search').value.trim(),box=$('friends'),sub=$('sub'),token=++userSearchToken;if(!q){box.innerHTML='';sub.textContent='Public Roblox profiles';return;}userSearchTimer=setTimeout(async()=>{if(token!==userSearchToken)return;sub.textContent='Searching public profiles…';box.innerHTML='';const go=$('searchGo');go.disabled=true;go.textContent='…';try{const r=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({usernames:[q],excludeBannedUsers:false}),signal:AbortSignal.timeout(20000)});const j=await r.json();if(!r.ok)throw new Error(j.error||('HTTP '+r.status));const users=(j.data||[]).map(u=>({...u,id:String(u.id??u.userId??''),name:u.name??u.username,displayName:u.displayName??u.name??u.username})).filter(u=>/^\d+$/.test(u.id)&&u.name&&(!currentUserId||u.id!==String(currentUserId)));if(token!==userSearchToken)return;if(!users.length){sub.textContent='No matching public profiles';return;}sub.textContent='People · '+users.length+' result'+(users.length===1?'':'s');users.forEach(u=>{if(!u.id||!u.name)return;const row=document.createElement('button');row.className='friend';row.type='button';const img=document.createElement('img');img.className='avatar';img.src='/api/avatar?id='+encodeURIComponent(u.id)+'&type=headshot';img.alt='';const wrap=document.createElement('span');wrap.className='friendText';const name=document.createElement('span');name.textContent=u.displayName||u.name;const meta=document.createElement('div');meta.className='small';meta.textContent='@'+u.name;wrap.append(name,meta);row.append(img,wrap);row.onclick=()=>selectUser(u);box.append(row);});}catch(e){if(token===userSearchToken){sub.textContent='Could not load public profiles';const m=document.createElement('div');m.className='small';m.textContent=e.message||'Check your internet connection.';box.append(m);}}finally{go.disabled=false;go.textContent='Search';}},runNow?0:350);}
+function selectUser(u){selectedUser=u;$('recipientName').textContent=u.displayName||u.name;$('recipientHandle').textContent='@'+u.name;$('recipientAvatar').src='/api/avatar?id='+encodeURIComponent(u.id)+'&type=headshot';$('sendAmount').value='';showSendStep('amount');$('sendAmount').focus();}
+function reviewSend(){const amount=Number($('sendAmount').value);if(!selectedUser){alert('Select a public profile first.');return;}if(!Number.isInteger(amount)||amount<1||amount>appBalance){alert('Enter a whole-number amount within your in-app balance.');return;}const toggle=localStorage.getItem('rw_confirm_send')!=='false';$('reviewAvatar').src=$('recipientAvatar').src;$('reviewName').textContent=selectedUser.displayName||selectedUser.name;$('reviewHandle').textContent='@'+selectedUser.name;$('reviewRecipient').textContent='@'+selectedUser.name;$('reviewAmount').textContent='⬡ '+amount.toLocaleString('en-US');$('reviewTotal').textContent=amount.toLocaleString('en-US')+' app balance';showSendStep('review');if(!toggle){setTimeout(sendLocal,120);}}
+function sendLocal(){const amount=Number($('sendAmount').value);if(!selectedUser||!Number.isInteger(amount)||amount<1||amount>appBalance){alert('Please check the profile and amount.');return;}appBalance-=amount;localStorage.setItem('rw_balance',String(appBalance));recordTransaction('Sender recorded',-amount,'In-app sender preview to @'+selectedUser.name);addNotification('Sender activity recorded','A local sender entry for '+amount.toLocaleString('en-US')+' app balance was saved.','robux');checkAchievements();refreshBalance();renderTransactionHistory();renderSenderPage();renderDashboard();$('sendingAmount').textContent='⬡ '+amount.toLocaleString('en-US');$('doneAmount').textContent='⬡ '+amount.toLocaleString('en-US');showSendStep('sending');const bar=$('sendProgressBar');bar.style.width='0';setTimeout(()=>bar.style.width='100%',50);setTimeout(()=>showSendStep('done'),1250);}
+
+
+// Local app library: favorites, notifications, achievements and transaction history.
+function readStore(key,fallback=[]){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback;}catch{return fallback;}}
+function getFavorites(){return readStore('rw_favorites',[]);}
+function getRecent(){return readStore('rw_recent',[]);}
+function gameKey(game){return String(game?.universeId||game?.placeId||game?.name||'');}
+function isFavorite(game){const key=gameKey(game);return !!key&&getFavorites().some(g=>gameKey(g)===key);}
+function toggleFavorite(game){if(!game)return;let list=getFavorites();const key=gameKey(game);const exists=list.some(g=>gameKey(g)===key);if(exists){list=list.filter(g=>gameKey(g)!==key);addNotification('Favorite removed',game.name+' was removed from your saved games.','favorite');}else{list=[game,...list.filter(g=>gameKey(g)!==key)].slice(0,100);addNotification('Favorite saved',game.name+' was added to your saved games.','favorite');}localStorage.setItem('rw_favorites',JSON.stringify(list));renderFavorites();renderHomeFavorites();renderDashboard();checkAchievements();}
+function renderFavorites(){const box=$('favoritesGrid');if(!box)return;const saved=getFavorites();if(!saved.length){box.innerHTML='<div class="emptyState" style="grid-column:1/-1">No favorites saved yet. Open Discover and tap the ♡ on any experience to add it here.</div>';return;}renderGames('favoritesGrid',saved);}
+function renderHomeFavorites(){const box=$('homeFavorites');if(!box)return;const list=getFavorites();if(!list.length){box.innerHTML='<div class="emptyState" style="grid-column:1/-1">Save experiences with the ♡ button to build your library.</div>';return;}renderGames('homeFavorites',list.slice(0,4));}
+function addNotification(title,message,type='info'){const items=readStore('rw_notifications',[]);items.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),title,message,type,created:new Date().toISOString(),read:false});localStorage.setItem('rw_notifications',JSON.stringify(items.slice(0,60)));refreshNotificationBadge();if($('page-notifications')?.classList.contains('active'))renderNotifications();}
+function refreshNotificationBadge(){const unread=readStore('rw_notifications',[]).filter(n=>!n.read).length;const el=$('notificationCount');if(el){el.textContent=unread>99?'99+':String(unread);el.style.display=unread?'inline-flex':'none';}}
+function renderNotifications(){const box=$('notificationsList');if(!box)return;const items=readStore('rw_notifications',[]);box.innerHTML='';if(!items.length){box.innerHTML='<div class="emptyState">You are all caught up. App activity and updates will appear here.</div>';return;}items.forEach(n=>{const row=document.createElement('article');row.className='notificationItem'+(n.read?'':' unread');const icon=document.createElement('div');icon.className='notificationIcon';icon.textContent=n.type==='robux'?'⬡':n.type==='achievement'?'✦':n.type==='game'?'▶':n.type==='profile'?'◉':'♡';const text=document.createElement('div');text.className='notificationText';const title=document.createElement('b');title.textContent=n.title;const msg=document.createElement('p');msg.textContent=n.message;const time=document.createElement('time');time.textContent=new Date(n.created).toLocaleString();text.append(title,msg,time);row.append(icon,text);row.onclick=()=>{const arr=readStore('rw_notifications',[]);const item=arr.find(x=>x.id===n.id);if(item){item.read=true;localStorage.setItem('rw_notifications',JSON.stringify(arr));refreshNotificationBadge();renderNotifications();}};box.append(row);});}
+function markAllNotificationsRead(){const items=readStore('rw_notifications',[]).map(n=>({...n,read:true}));localStorage.setItem('rw_notifications',JSON.stringify(items));refreshNotificationBadge();renderNotifications();}
+const achievementCatalog=[
+ {id:'first_launch',title:'First Adventure',desc:'Launch your first Roblox experience.',icon:'▶'},
+ {id:'five_launches',title:'Game Explorer',desc:'Launch five different experiences.',icon:'⌕'},
+ {id:'first_favorite',title:'Collector',desc:'Save your first favorite experience.',icon:'♡'},
+ {id:'three_favorites',title:'Curator',desc:'Save three experiences to your library.',icon:'✦'},
+ {id:'profile_connected',title:'Profile Connected',desc:'Connect a public Roblox username.',icon:'◉'},
+ {id:'sender_record',title:'Sender Preview',desc:'Record your first in-app sender preview.',icon:'⬡'}
+];
+function getUnlockedAchievements(){return readStore('rw_achievements',[]);}
+function unlockAchievement(id){const unlocked=getUnlockedAchievements();if(unlocked.includes(id))return;unlocked.push(id);localStorage.setItem('rw_achievements',JSON.stringify(unlocked));const a=achievementCatalog.find(x=>x.id===id);if(a)addNotification('Achievement unlocked',a.title+' — '+a.desc,'achievement');}
+function checkAchievements(){const recents=getRecent(),favs=getFavorites();if(recents.length>=1)unlockAchievement('first_launch');if(new Set(recents.map(g=>gameKey(g))).size>=5)unlockAchievement('five_launches');if(favs.length>=1)unlockAchievement('first_favorite');if(favs.length>=3)unlockAchievement('three_favorites');if(currentUserId)unlockAchievement('profile_connected');if(readStore('rw_transactions',[]).some(t=>t.title==='Sender recorded'))unlockAchievement('sender_record');if($('page-achievements')?.classList.contains('active'))renderAchievements();renderDashboard();}
+function renderAchievements(){const box=$('achievementsGrid');if(!box)return;const unlocked=getUnlockedAchievements();$('achievementCount').textContent=unlocked.length+' / '+achievementCatalog.length+' unlocked';box.innerHTML='';achievementCatalog.forEach(a=>{const yes=unlocked.includes(a.id);const card=document.createElement('article');card.className='achievementCard'+(yes?' earned':' locked');const icon=document.createElement('div');icon.className='achievementIcon';icon.textContent=a.icon;const title=document.createElement('b');title.textContent=a.title;const desc=document.createElement('p');desc.textContent=a.desc;const status=document.createElement('span');status.className='achievementStatus';status.textContent=yes?'✓ Unlocked':'Locked';card.append(icon,title,desc,status);box.append(card);});}
+function recordTransaction(title,delta,detail){const items=readStore('rw_transactions',[]);items.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,7),title,delta:Number(delta)||0,detail,created:new Date().toISOString(),balance:appBalance});localStorage.setItem('rw_transactions',JSON.stringify(items.slice(0,100)));}
+function renderTransactionHistory(){const box=$('transactionHistory');if(!box)return;const items=readStore('rw_transactions',[]);box.innerHTML='';if(!items.length){box.innerHTML='<div class="transactionEmpty">No local activity recorded yet. Package additions, balance edits and sender previews will appear here.</div>';return;}items.slice(0,30).forEach(t=>{const row=document.createElement('div');row.className='transactionRow';const a=document.createElement('div');a.className='transactionActivity';const title=document.createElement('b');title.textContent=t.title;const detail=document.createElement('span');detail.textContent=t.detail||'In-app balance activity';a.append(title,detail);const amount=document.createElement('b');amount.className='transactionAmount '+(t.delta>=0?'positive':'negative');amount.textContent=(t.delta>0?'+':'')+Number(t.delta).toLocaleString('en-US');const date=document.createElement('time');date.textContent=new Date(t.created).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});row.append(a,amount,date);box.append(row);});}
+function getPublicPeople(){return readStore('rw_public_people',[]);}
+function removeConnectedProfileFromFriends(){
+ const id=String(currentUserId||'');if(!id)return;
+ const items=getPublicPeople();const kept=items.filter(p=>String(p.id)!==id);
+ if(kept.length!==items.length)localStorage.setItem('rw_public_people',JSON.stringify(kept));
+}
+function isPublicPersonSaved(id){return getPublicPeople().some(p=>String(p.id)===String(id));}
+function rememberPublicPerson(person){if(!person||!person.id||!person.name)return;const id=String(person.id);if(currentUserId&&id===String(currentUserId))return;let items=getPublicPeople().filter(p=>String(p.id)!==id);items.unshift({id,name:String(person.name),displayName:String(person.displayName||person.name)});localStorage.setItem('rw_public_people',JSON.stringify(items.slice(0,24)));renderHomePeople();}
+function removePublicPerson(id,name='',notify=true){
+ const key=String(id||'');if(!key)return;
+ const items=getPublicPeople();
+ const found=items.find(p=>String(p.id)===key);
+ if(!found)return;
+ const kept=items.filter(p=>String(p.id)!==key);
+ localStorage.setItem('rw_public_people',JSON.stringify(kept));
+ renderHomePeople();
+ if(notify&&typeof addNotification==='function')addNotification('Friend removed','@'+(name||found.name)+' was removed from your Moblox 2.0 shortcuts. Your Roblox friends list was not changed.','profile');
+}
+function renderHomePeople(){
+ const box=$('homeFriends');if(!box)return;
+ box.innerHTML='';
+ const people=getPublicPeople();
+ const title=$('homeFriendsTitle');
+ if(title)title.textContent='Friends ('+people.length+')';
+ 
+ if(!people.length){
+  const hint=document.createElement('div');hint.className='peopleHint';
+  hint.textContent='No friends yet. Click ＋ Add beside Friends to find someone.';
+  box.append(hint);return;
+ }
+ people.forEach(p=>{
+  const item=document.createElement('div');item.className='personItem';
+  const tile=document.createElement('button');tile.type='button';tile.className='personTile';
+  tile.title='Open public Roblox profile for @'+p.name;
+  const img=document.createElement('img');img.className='personAvatar';img.loading='lazy';
+  img.src='/api/avatar?id='+encodeURIComponent(p.id)+'&type=headshot';
+  img.alt='Public avatar for '+p.name;
+  img.onerror=()=>{img.style.visibility='hidden';};
+  const label=document.createElement('span');label.className='personName';
+  label.textContent=p.displayName||p.name;
+  tile.append(img,label);
+  tile.onclick=()=>openFriendView({id:String(p.id),name:p.name,displayName:p.displayName||p.name});
+  item.append(tile);box.append(item);
+ });
+}
+function renderDashboard(){if($('homeFavoriteCount'))$('homeFavoriteCount').textContent=getFavorites().length;if($('homeRecentCount'))$('homeRecentCount').textContent=getRecent().length;if($('homeAchievementCount'))$('homeAchievementCount').textContent=getUnlockedAchievements().length;if($('homeBalance'))$('homeBalance').textContent=appBalance.toLocaleString('en-US');}
+function renderSenderPage(){const box=$('senderActivityList');if(!box)return;const items=readStore('rw_transactions',[]).filter(t=>t.title==='Sender recorded');box.innerHTML='';if(!items.length){const empty=document.createElement('div');empty.className='transactionEmpty';empty.textContent='No sender activity recorded yet. Your in-app sender previews will appear here.';box.append(empty);return;}items.slice(0,12).forEach(t=>{const row=document.createElement('article');row.className='senderActivityItem';const icon=document.createElement('div');icon.className='senderActivityIcon';icon.textContent='↥';const copy=document.createElement('div');copy.className='senderActivityCopy';const title=document.createElement('b');title.textContent=t.detail||'In-app sender preview';const date=document.createElement('span');date.textContent=new Date(t.created).toLocaleString();copy.append(title,date);const amount=document.createElement('div');amount.className='senderActivityAmount';amount.textContent='− ⬡ '+Math.abs(Number(t.delta)||0).toLocaleString('en-US');row.append(icon,copy,amount);box.append(row);});}
+function openRobloxPlus(){if(window.chrome&&window.chrome.webview)window.chrome.webview.postMessage({action:'openRobloxPlus'});else window.open('https://www.roblox.com/upgrades/robux','_blank','noopener');}
+function setupKeyboardShortcuts(){document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFriendView();closeAddFriends();closeSend();closeSettings();closeLoading();closeSignin();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('globalGameSearch').focus();}});}
+
+removeConnectedProfileFromFriends();refreshAccount();refreshBalance();renderPackages();renderRecent();renderAvatar();renderHomePeople();renderHomeFavorites();renderDashboard();renderTransactionHistory();renderSenderPage();refreshNotificationBadge();checkAchievements();setupKeyboardShortcuts();
+loadGames('sort','top-playing-now','homeGames');
+</script>
+</body></html>
